@@ -11,451 +11,569 @@
   
   <link rel="stylesheet" href="index.css">
 </head>
-<body>
+<body class="lang-en">
 
-  <!-- Background Ambience Glows -->
-  <div class="ambient-glow-1"></div>
-  <div class="ambient-glow-2"></div>
+  <!-- Background Ambience Grid Lines -->
+  <div class="bg-grid-lines">
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+  </div>
 
-  <!-- Floating Navigation Bar -->
+  <!-- Fixed Left Sidebar (Mausumi style) -->
+  <div class="fixed-sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-badge">AM</div>
+    </div>
+    <div class="sidebar-middle">
+      <div class="sidebar-vertical-text">HONORS</div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-vertical-text">V. 2.0.26</div>
+    </div>
+  </div>
+
+  <!-- Floating Navigation Pill (Mausumi style) -->
   <div class="navbar-wrapper">
     <nav class="navbar glass-panel">
-      <a href="#home" class="navbar-brand" id="nav-logo">
-        AKSHAY <span>MISHRA</span>
-      </a>
-      
       <ul class="nav-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#story">Story</a></li>
-        <li><a href="band.html">The Band</a></li>
-        <li><a href="#genres">Genres</a></li>
-        <li><a href="#tour">Tour</a></li>
-        <li><a href="#music">Music</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#store">Store</a></li>
-        <li><a href="#epk">EPK</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" class="active"><span class="lang-en">PLAYGROUND</span><span class="lang-hi">प्लेग्राउंड</span></a></li>
+        <li><a href="#story"><span class="lang-en">ABOUT</span><span class="lang-hi">परिचय</span></a></li>
+        <li><a href="band.html"><span class="lang-en">THE BAND</span><span class="lang-hi">द बैंड</span></a></li>
+        <li><a href="#genres"><span class="lang-en">GENRES</span><span class="lang-hi">शैलियाँ</span></a></li>
+        <li><a href="#tour"><span class="lang-en">TOUR</span><span class="lang-hi">दौरे</span></a></li>
+        <li><a href="#music"><span class="lang-en">MUSIC</span><span class="lang-hi">संगीत</span></a></li>
+        <li><a href="#gallery"><span class="lang-en">GALLERY</span><span class="lang-hi">गैलरी</span></a></li>
+        <li><a href="#store"><span class="lang-en">STORE</span><span class="lang-hi">दुकान</span></a></li>
+        <li><a href="#epk"><span class="lang-en">EPK</span><span class="lang-hi">प्रेस किट</span></a></li>
+        <li><a href="#contact"><span class="lang-en">CONTACT</span><span class="lang-hi">संपर्क</span></a></li>
       </ul>
 
       <div class="navbar-actions">
-        <div class="social-icons">
-          <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="https://spotify.com" target="_blank" aria-label="Spotify"><i class="bi bi-spotify"></i></a>
-        </div>
+        <!-- Language Selector Button -->
+        <button class="lang-switch-btn" id="lang-toggle-btn">EN • HI</button>
         
         <button class="cart-icon-btn" id="header-cart-btn" aria-label="Shopping Cart">
           <i class="bi bi-bag"></i>
           <span class="cart-badge" style="display: none;">0</span>
         </button>
-
-        <button class="menu-toggle" aria-label="Toggle Menu">
-          <i class="bi bi-list"></i>
-        </button>
       </div>
     </nav>
   </div>
 
-  <!-- Hero / Home Section -->
-  <section id="home">
-    <div class="container">
-      <div class="hero-content">
-        <h2 class="hero-subtitle">Lead Singer of The Band Aradhya</h2>
-        <h1 class="hero-title">Live in Concert</h1>
-        <p class="hero-tagline">Experience the high-energy, soulful, and ambient live performances of Akshay Mishra and The Band Aradhya.</p>
-        
-        <div class="hero-buttons">
-          <a href="#tour" class="btn-primary">Get Concert Tickets</a>
-          <a href="#music" class="btn-secondary">Listen Latest Releases</a>
-        </div>
+  <!-- Main Scroll Container -->
+  <div class="scroll-container">
+    <div class="sticky-viewport">
+      <div class="horizontal-track">
 
-        <!-- Latest Single Spotlight Card -->
-        <div class="latest-release glass-panel glow-hover">
-          <div class="release-cover"></div>
-          <div class="release-info">
-            <h4>Featured Release</h4>
-            <h3>Malang (Live)</h3>
-            <p>The Band Aradhya • Live Single • Malang 2026 Preview</p>
-          </div>
-          <button class="release-play-btn" id="hero-play-button" aria-label="Play Malang (Live)">
-            <i class="bi bi-play-fill" style="font-size: 1.6rem; transform: translateX(2px);"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-primary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- The Story Section -->
-  <section id="story">
-    <div class="container">
-      <h2 class="section-title reveal-element">The Story</h2>
-      
-      <div class="story-grid">
-        <div class="story-text reveal-element">
-          <p class="story-lead">Crafting a unique bridge between Indian classical training and high-energy contemporary indie rock fusion.</p>
-          <p>Akshay Mishra's musical journey started in Varanasi, where he spent eight years studying classical vocals at Bhatkhande Sangeet Mahavidyalaya. During his early college days in Bhopal, he fronted the popular unplugged group <strong>Ruhaniyat</strong>, performing weekly acoustic sessions at hotspots like The Brown Sugar. Later, he founded the indie fusion group <strong>The Band Aradhya</strong> to expand his musical scope.</p>
-          <p>Known for headlining major music festivals, college events, and arena tours, Akshay Mishra and The Band Aradhya deliver captivating live shows featuring rich instrumentation, warm stage lights, and a high-energy stage presence that leaves crowds spellbound.</p>
-          <a href="#epk" class="btn-secondary" style="align-self: flex-start; margin-top: 10px;">View Full Electronic Press Kit (EPK)</a>
-        </div>
-
-        <!-- Timeline Column -->
-        <div class="timeline">
-          <div class="timeline-item reveal-element reveal-delay-1">
-            <div class="timeline-dot"></div>
-            <div class="timeline-year">2017</div>
-            <div class="timeline-title">Ruhaniyat (College Band)</div>
-            <div class="timeline-desc">Formed his first acoustic band, Ruhaniyat, during early college days, playing unplugged nights at The Brown Sugar and Socialite Seven in Bhopal.</div>
+        <!-- Panel 1: Playground -->
+        <section id="home" class="panel-playground">
+          <div class="playground-lines"></div>
+          <div class="panel-header">
+            <span class="lang-en">PLAYGROUND</span>
+            <span class="lang-hi">क्रीड़ास्थल</span>
           </div>
           
-          <div class="timeline-item reveal-element reveal-delay-2">
-            <div class="timeline-dot"></div>
-            <div class="timeline-year">2020</div>
-            <div class="timeline-title">The Band Aradhya Founded</div>
-            <div class="timeline-desc">Completed classical graduation and founded the high-energy indie rock fusion group The Band Aradhya.</div>
-          </div>
-
-          <div class="timeline-item reveal-element reveal-delay-3">
-            <div class="timeline-dot"></div>
-            <div class="timeline-year">2022</div>
-            <div class="timeline-title">Debut Studio EP</div>
-            <div class="timeline-desc">Released their debut self-titled EP featuring hit singles 'Malang' and 'Aradhya', gaining a massive regional following.</div>
-          </div>
-
-          <div class="timeline-item reveal-element reveal-delay-4">
-            <div class="timeline-dot"></div>
-            <div class="timeline-year">2026</div>
-            <div class="timeline-title">MALANG 2026 Headliner</div>
-            <div class="timeline-desc">Set to headline the grand Malang Fest 2026 concert at RKDF Dental College, Bhopal on Feb 28th.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-secondary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Genres / Musical Realms Section -->
-  <section id="genres">
-    <div class="container genres-container">
-      <div class="genres-left">
-        <div class="sticky-photo-wrapper">
-          <div class="genres-photo active" id="photo-sufi" style="background-image: url('assets/genre_sufi.png');">
-            <div class="genre-overlay-text">Sufi & Ghazal</div>
-          </div>
-          <div class="genres-photo" id="photo-classical" style="background-image: url('assets/genre_classical.png');">
-            <div class="genre-overlay-text">Classical Fusion</div>
-          </div>
-          <div class="genres-photo" id="photo-rock" style="background-image: url('assets/genre_rock.png');">
-            <div class="genre-overlay-text">Fusion Rock</div>
-          </div>
-          <div class="genres-photo" id="photo-bollywood" style="background-image: url('assets/genre_bollywood.png');">
-            <div class="genre-overlay-text">Bollywood & Pop</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="genres-right">
-        <div class="genre-text-block active" data-genre="sufi">
-          <span class="genre-num">01</span>
-          <h3 class="genre-title">Sufi & Ghazals</h3>
-          <p class="genre-description">A divine conversation of the soul. Akshay Mishra weaves a tapestry of spiritual ecstasy and emotional depth through his rendering of traditional Sufi kalaams and modern ghazals. Trained in classical nuances, he brings the poetry of Bulleh Shah, Kabir, and Rumi to life with a contemporary ambient touch.</p>
-          <div class="genre-quote">"Sufi music is not just a genre; it is a prayer, a bridge connecting the human spirit to the divine."</div>
-        </div>
-        
-        <div class="genre-text-block" data-genre="classical">
-          <span class="genre-num">02</span>
-          <h3 class="genre-title">Classical Fusion</h3>
-          <p class="genre-description">Where heritage meets innovation. With years of rigorous classical vocal training at Bhatkhande, Akshay masterfully blends intricate Ragas with modern production. Flute, sitar, and electronic ambient soundscapes unite to create a mesmerizing sonic experience that respects tradition while pushing creative boundaries.</p>
-          <div class="genre-quote">"Every raga has a soul, and fusion is our way of letting that soul dance in the modern world."</div>
-        </div>
-        
-        <div class="genre-text-block" data-genre="rock">
-          <span class="genre-num">03</span>
-          <h3 class="genre-title">Fusion Rock</h3>
-          <p class="genre-description">High-energy, thunderous, and electrifying. Fronting his fusion rock lineup, Akshay delivers gut-wrenching vocal dynamics combined with heavy guitar riffs and pounding drums. His rock setlists are designed to headline arenas and festivals, leaving crowds chanting and swaying in unison.</p>
-          <div class="genre-quote">"The raw energy of rock and the spiritual depth of Indian music create an unstoppable current."</div>
-        </div>
-        
-        <div class="genre-text-block" data-genre="bollywood">
-          <span class="genre-num">04</span>
-          <h3 class="genre-title">Bollywood & Pop</h3>
-          <p class="genre-description">Soul-stirring playbacks and romantic ballads. Akshay's versatile voice has graced numerous commercial playbacks, indie singles, and acoustic covers. From high-energy chartbusters to soft acoustic melodies, his contemporary pop music captures the hearts of millions across streaming platforms.</p>
-          <div class="genre-quote">"Pop music is a canvas of emotions, where every lyric tells a story that anyone can call their own."</div>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-secondary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Tour / Live Shows Section -->
-  <section id="tour" style="background-color: var(--bg-secondary);">
-    <div class="container">
-      <h2 class="section-title reveal-element">Tour & Live Shows</h2>
-      
-      <div class="tour-list">
-        <!-- Tour Card 1 -->
-        <div class="tour-card glass-panel glow-hover reveal-element reveal-delay-1">
-          <div class="tour-date">
-            <span class="tour-day">28</span>
-            <span class="tour-month-year">Feb 2026</span>
-          </div>
-          <div class="tour-details">
-            <h3>Malang Fest 2026 (Live in Concert)</h3>
-            <span class="tour-venue"><i class="bi bi-geo-alt-fill"></i> RKDF Dental College Ground, Bhopal</span>
-          </div>
-          <div class="tour-status">
-            <span class="status-badge selling-fast">Headliner</span>
-          </div>
-          <div class="tour-action">
-            <button class="btn-primary btn-buy-tickets" id="btn-buy-malang">Buy Tickets</button>
-          </div>
-        </div>
-
-        <!-- Tour Card 2 -->
-        <div class="tour-card glass-panel glow-hover reveal-element reveal-delay-2">
-          <div class="tour-date">
-            <span class="tour-day">05</span>
-            <span class="tour-month-year">Mar 2026</span>
-          </div>
-          <div class="tour-details">
-            <h3>Spandan Festival (Rock Night)</h3>
-            <span class="tour-venue"><i class="bi bi-geo-alt-fill"></i> MANIT Open Air Theatre, Bhopal</span>
-          </div>
-          <div class="tour-status">
-            <span class="status-badge selling-fast">Selling Fast</span>
-          </div>
-          <div class="tour-action">
-            <button class="btn-primary btn-buy-tickets" id="btn-buy-spandan">Buy Tickets</button>
-          </div>
-        </div>
-
-        <!-- Tour Card 3 -->
-        <div class="tour-card glass-panel glow-hover reveal-element reveal-delay-3" style="opacity: 0.8;">
-          <div class="tour-date">
-            <span class="tour-day">12</span>
-            <span class="tour-month-year">Mar 2026</span>
-          </div>
-          <div class="tour-details">
-            <h3>Aarohan Fest 2026</h3>
-            <span class="tour-venue"><i class="bi bi-geo-alt-fill"></i> Gymkhana Grounds, IIT Bombay</span>
-          </div>
-          <div class="tour-status">
-            <span class="status-badge sold-out">Sold Out</span>
-          </div>
-          <div class="tour-action">
-            <button class="btn-secondary" disabled style="cursor: not-allowed;">Sold Out</button>
-          </div>
-        </div>
-
-        <!-- Tour Card 4 -->
-        <div class="tour-card glass-panel glow-hover reveal-element reveal-delay-4">
-          <div class="tour-date">
-            <span class="tour-day">22</span>
-            <span class="tour-month-year">Mar 2026</span>
-          </div>
-          <div class="tour-details">
-            <h3>Symphony of the Soul</h3>
-            <span class="tour-venue"><i class="bi bi-geo-alt-fill"></i> NCPA Tata Theatre, Mumbai</span>
-          </div>
-          <div class="tour-status">
-            <span class="status-badge announced">Just Announced</span>
-          </div>
-          <div class="tour-action">
-            <button class="btn-primary btn-buy-tickets" id="btn-buy-mumbai">Buy Tickets</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-primary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Music & Videos Section -->
-  <section id="music">
-    <div class="container">
-      <h2 class="section-title reveal-element">Music & Videos</h2>
-      
-      <div class="music-layout">
-        <!-- Audio Player Dashboard -->
-        <div class="audio-player-dashboard glass-panel reveal-element">
-          <div class="player-now-playing">
-            <div class="player-cover"></div>
-            <div class="player-track-meta">
-              <h3>Malang (Live)</h3>
-              <p>The Band Aradhya</p>
-              
-              <!-- Ambient Sound Visualizer -->
-              <div class="sound-visualizer">
-                <div class="vis-bar"></div>
-                <div class="vis-bar" style="animation-delay: 0.1s;"></div>
-                <div class="vis-bar" style="animation-delay: 0.2s;"></div>
-                <div class="vis-bar" style="animation-delay: 0.3s;"></div>
-                <div class="vis-bar" style="animation-delay: 0.4s;"></div>
-                <div class="vis-bar" style="animation-delay: 0.1s;"></div>
-                <div class="vis-bar" style="animation-delay: 0.2s;"></div>
-                <div class="vis-bar" style="animation-delay: 0.3s;"></div>
-                <div class="vis-bar"></div>
+          <div class="playground-content" id="playground-sticker-panel">
+            <div class="logo-oval-badge">
+              <div class="logo-text">
+                <span class="lang-en">Akshay Mishra</span>
+                <span class="lang-hi">अक्षय मिश्रा</span>
               </div>
             </div>
           </div>
-
-          <!-- Progress Bar -->
-          <div class="player-progress-container">
-            <div class="progress-bar-wrapper">
-              <div class="progress-bar-fill"></div>
-            </div>
-            <div class="progress-time">
-              <span class="time-current">00:00</span>
-              <span class="time-duration">03:45</span>
-            </div>
+          
+          <div class="panel-footer">
+            <span class="lang-en">CLICK TO ADD STICKERS</span>
+            <span class="lang-hi">स्टिकर जोड़ने के लिए क्लिक करें</span>
           </div>
+        </section>
 
-          <!-- Media Controls -->
-          <div class="player-controls">
-            <button class="player-btn btn-prev" aria-label="Previous Track"><i class="bi bi-skip-start-fill"></i></button>
-            <button class="player-btn btn-play-pause" aria-label="Play/Pause"><i class="bi bi-play-fill" style="transform: translateX(1px);"></i></button>
-            <button class="player-btn btn-next" aria-label="Next Track"><i class="bi bi-skip-end-fill"></i></button>
-          </div>
-
-          <!-- Secondary Audio Settings -->
-          <div class="player-secondary-controls">
-            <div class="volume-control">
-              <span><i class="bi bi-volume-up-fill"></i></span>
-              <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+        <!-- Panel 2: About / The Artist -->
+        <section id="story" class="panel-about">
+          <div class="panel-inner flex-column">
+            <div class="about-text-container">
+              <h1 class="about-quote lang-en">
+                A k s h a y   M i s h r a   is a singer, songwriter who has fallen in love with Sufi and rock fusion. With his music, he hopes to take you on an emotional journey as he shares his energy, passion, and soul.
+              </h1>
+              <h1 class="about-quote lang-hi">
+                अक्षय मिश्रा एक गायक, गीतकार और संगीतकार हैं जिन्हें सूफी और रॉक फ्यूजन से गहरा लगाव है। अपने संगीत के माध्यम से, वह आपको एक ऐसी भावनात्मक यात्रा पर ले जाना चाहते हैं जिसमें वह अपनी ऊर्जा, जुनून और आत्मा को साझा करते हैं।
+              </h1>
             </div>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Interactive Synthesized Playback</span>
-          </div>
-
-          <!-- Playlist Items -->
-          <div style="margin-top: 15px;">
-            <p style="font-size: 0.85rem; font-weight: bold; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.05em;">Tracklist</p>
-            <div class="track-list">
-              <!-- Track rows generated by JS -->
+            
+            <div class="about-divider"></div>
+            
+            <div class="about-footer-row">
+              <div class="star-bullet">*</div>
+              <div class="about-image-capsule">
+                <img src="assets/akshay_mishra.png" alt="Akshay Mishra portrait">
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Lyrics Syncing Panel -->
-        <div class="lyrics-container glass-panel reveal-element reveal-delay-2">
-          <h3>Synced Song Lyrics</h3>
-          <div class="lyrics-content">
-            <!-- Lyrics lines rendered by JS -->
+
+        <!-- Panel 4: Genres -->
+        <section id="genres" class="panel-genres">
+          <div class="panel-inner">
+            <div class="genres-intro">
+              <h2 class="section-title text-left">
+                <span class="lang-en">Musical Realms</span>
+                <span class="lang-hi">संगीत के रंग</span>
+              </h2>
+              <p class="lang-en">Explore the primary dimensions of Akshay Mishra's vocals and composition styles.</p>
+              <p class="lang-hi">अक्षय मिश्रा की गायकी और रचना शैलियों के प्रमुख आयामों का अनुभव करें।</p>
+              <div class="genres-img-capsule">
+                <img src="assets/genre_sufi.png" alt="Sufi Singing">
+              </div>
+            </div>
+
+            <div class="genres-list-layout">
+              <div class="genre-item">
+                <span class="genre-num">01</span>
+                <h3 class="genre-title">
+                  <span class="lang-en">Sufi & Ghazal</span>
+                  <span class="lang-hi">सूफी और गजल</span>
+                </h3>
+                <p class="lang-en">A divine conversation of the soul. Akshay weaves traditionally classical nuances into Bulleh Shah and Rumi poetry.</p>
+                <p class="lang-hi">आत्मा की एक दिव्य बातचीत। अक्षय बुल्ले शाह और रूमी की कविताओं में पारंपरिक शास्त्रीय बारीकियों को पिरोते हैं।</p>
+              </div>
+
+              <div class="genre-item">
+                <span class="genre-num">02</span>
+                <h3 class="genre-title">
+                  <span class="lang-en">Classical Fusion</span>
+                  <span class="lang-hi">शास्त्रीय फ्यूजन</span>
+                </h3>
+                <p class="lang-en">Intricate Ragas blended with modern atmospheric production, flute, sitar, and electronic ambient pads.</p>
+                <p class="lang-hi">आधुनिक वायुमंडलीय उत्पादन, बांसुरी, सितार और इलेक्ट्रॉनिक एम्बिएंट पैड के साथ मिश्रित जटिल राग।</p>
+              </div>
+
+              <div class="genre-item">
+                <span class="genre-num">03</span>
+                <h3 class="genre-title">
+                  <span class="lang-en">Fusion Rock</span>
+                  <span class="lang-hi">फ्यूजन रॉक</span>
+                </h3>
+                <p class="lang-en">High-energy electric guitar loops combined with heavy percussion and classical high-pitch vocal climbs.</p>
+                <p class="lang-hi">भारी पर्कशन और शास्त्रीय उच्च-पिच गायन के साथ संयुक्त उच्च-ऊर्जा वाले इलेक्ट्रिक गिटार लूप।</p>
+              </div>
+
+              <div class="genre-item">
+                <span class="genre-num">04</span>
+                <h3 class="genre-title">
+                  <span class="lang-en">Bollywood & Pop</span>
+                  <span class="lang-hi">बॉलीवुड और पॉप</span>
+                </h3>
+                <p class="lang-en">Soulful playback covers, romantic indie-pop releases, and weekly acoustic sessions.</p>
+                <p class="lang-hi">भावपूर्ण प्लेबैक कवर, रोमांटिक इंडी-पॉप रिलीज और साप्ताहिक ध्वनिक सत्र।</p>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
+
+        <!-- Panel 5: Tour -->
+        <section id="tour" class="panel-tour">
+          <div class="panel-inner">
+            <div class="tour-left">
+              <h2 class="section-title text-left">
+                <span class="lang-en">Live Shows</span>
+                <span class="lang-hi">लाइव शो</span>
+              </h2>
+              <p class="lang-en">Catch Akshay Mishra and The Band Aradhya live in concert at upcoming locations.</p>
+              <p class="lang-hi">आगामी स्थानों पर अक्षय मिश्रा और द बैंड आराध्य को लाइव कंसर्ट में देखें।</p>
+              <div class="tour-info-box">
+                <i class="bi bi-ticket-perforated"></i>
+                <p class="lang-en">Bespoke seating plots and VIP packages are available for select premium auditoriums.</p>
+                <p class="lang-hi">चयनित प्रीमियम ऑडिटोरियम के लिए विशेष बैठने की व्यवस्था और वीआईपी पैकेज उपलब्ध हैं।</p>
+              </div>
+            </div>
+
+            <div class="tour-table-container">
+              <div class="tour-header-row">
+                <span class="col-date"><span class="lang-en">Date</span><span class="lang-hi">तारीख</span></span>
+                <span class="col-event"><span class="lang-en">Concert Fest</span><span class="lang-hi">कंसर्ट फेस्ट</span></span>
+                <span class="col-venue"><span class="lang-en">Location</span><span class="lang-hi">स्थान</span></span>
+                <span class="col-status"><span class="lang-en">Status</span><span class="lang-hi">स्थिति</span></span>
+                <span class="col-action"></span>
+              </div>
+
+              <!-- Tour Card 1 -->
+              <div class="tour-row" data-show-id="malang">
+                <span class="col-date">28 Feb 2026</span>
+                <span class="col-event">Malang Fest 2026</span>
+                <span class="col-venue"><i class="bi bi-geo-alt"></i> RKDF Ground, Bhopal</span>
+                <span class="col-status"><span class="badge-status fast">Headliner</span></span>
+                <span class="col-action"><button class="btn-buy-tickets btn-primary-pill"><span class="lang-en">Buy Tickets</span><span class="lang-hi">टिकट खरीदें</span></button></span>
+              </div>
+
+              <!-- Tour Card 2 -->
+              <div class="tour-row" data-show-id="spandan">
+                <span class="col-date">05 Mar 2026</span>
+                <span class="col-event">Spandan (Rock Night)</span>
+                <span class="col-venue"><i class="bi bi-geo-alt"></i> MANIT OAT, Bhopal</span>
+                <span class="col-status"><span class="badge-status fast">Selling Fast</span></span>
+                <span class="col-action"><button class="btn-buy-tickets btn-primary-pill"><span class="lang-en">Buy Tickets</span><span class="lang-hi">टिकट खरीदें</span></button></span>
+              </div>
+
+              <!-- Tour Card 3 -->
+              <div class="tour-row dead-row">
+                <span class="col-date">12 Mar 2026</span>
+                <span class="col-event">Aarohan Fest 2026</span>
+                <span class="col-venue"><i class="bi bi-geo-alt"></i> IIT Bombay Grounds</span>
+                <span class="col-status"><span class="badge-status sold-out">Sold Out</span></span>
+                <span class="col-action"><button class="btn-primary-pill" disabled><span class="lang-en">Sold Out</span><span class="lang-hi">हाउसफुल</span></button></span>
+              </div>
+
+              <!-- Tour Card 4 -->
+              <div class="tour-row" data-show-id="mumbai">
+                <span class="col-date">22 Mar 2026</span>
+                <span class="col-event">Symphony of the Soul</span>
+                <span class="col-venue"><i class="bi bi-geo-alt"></i> Tata Theatre, Mumbai</span>
+                <span class="col-status"><span class="badge-status active">Announced</span></span>
+                <span class="col-action"><button class="btn-buy-tickets btn-primary-pill"><span class="lang-en">Buy Tickets</span><span class="lang-hi">टिकट खरीदें</span></button></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 6: Music & Lyrics -->
+        <section id="music" class="panel-music">
+          <div class="panel-inner">
+            <!-- Music Player Dashboard -->
+            <div class="audio-player-dashboard glass-panel">
+              <div class="player-now-playing">
+                <div class="player-cover"></div>
+                <div class="player-track-meta">
+                  <h3>Malang (Live)</h3>
+                  <p>The Band Aradhya</p>
+                  
+                  <!-- Sound Visualizer -->
+                  <div class="sound-visualizer">
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar" style="animation-delay: 0.1s;"></div>
+                    <div class="vis-bar" style="animation-delay: 0.2s;"></div>
+                    <div class="vis-bar" style="animation-delay: 0.3s;"></div>
+                    <div class="vis-bar" style="animation-delay: 0.4s;"></div>
+                    <div class="vis-bar" style="animation-delay: 0.1s;"></div>
+                    <div class="vis-bar" style="animation-delay: 0.2s;"></div>
+                    <div class="vis-bar" style="animation-delay: 0.3s;"></div>
+                    <div class="vis-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="player-progress-container">
+                <div class="progress-bar-wrapper">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-time">
+                  <span class="time-current">00:00</span>
+                  <span class="time-duration">03:45</span>
+                </div>
+              </div>
+
+              <!-- Media Controls -->
+              <div class="player-controls">
+                <button class="player-btn btn-prev" aria-label="Previous Track"><i class="bi bi-skip-start-fill"></i></button>
+                <button class="player-btn btn-play-pause" aria-label="Play/Pause"><i class="bi bi-play-fill"></i></button>
+                <button class="player-btn btn-next" aria-label="Next Track"><i class="bi bi-skip-end-fill"></i></button>
+              </div>
+
+              <!-- Settings -->
+              <div class="player-secondary-controls">
+                <div class="volume-control">
+                  <span><i class="bi bi-volume-up-fill"></i></span>
+                  <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+                </div>
+                <span class="synth-label lang-en">Interactive FM Synthesizer Notes</span>
+                <span class="synth-label lang-hi">इंटरैक्टिव एफएम सिंथेसाइज़र स्वर</span>
+              </div>
+
+              <!-- Playlist -->
+              <div class="playlist-section">
+                <h4 class="playlist-title lang-en">Tracklist</h4>
+                <h4 class="playlist-title lang-hi">गीत सूची</h4>
+                <div class="track-list">
+                  <!-- JS updates rows -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Lyrics Syncing Panel -->
+            <div class="lyrics-container glass-panel">
+              <h3 class="lang-en">Synced Song Lyrics</h3>
+              <h3 class="lang-hi">गीत के बोल (तुल्यकालिक)</h3>
+              <div class="lyrics-content">
+                <!-- JS renders lines -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 7: Gallery -->
+        <section id="gallery" class="panel-gallery">
+          <div class="panel-inner">
+            <div class="gallery-intro">
+              <h2 class="section-title text-left">
+                <span class="lang-en">Live Moments</span>
+                <span class="lang-hi">मंच के क्षण</span>
+              </h2>
+              <p class="lang-en">Capturing the raw energy, warm lights, and acoustic vibes of Akshay Mishra on stage.</p>
+              <p class="lang-hi">मंच पर अक्षय मिश्रा की ऊर्जा, प्रकाश और ध्वनिक तरंगों को कैप्चर करना।</p>
+              <div class="gallery-lead-frame">
+                <img src="assets/akshay_sharma_hero.png" alt="Akshay Mishra performance">
+              </div>
+            </div>
+
+            <div class="gallery-grid">
+              <div class="gallery-card">
+                <div class="gallery-img-box">
+                  <img src="assets/gallery_1.png" alt="Acoustic Pub Performance">
+                </div>
+                <div class="gallery-caption">
+                  <h3 class="lang-en">Acoustic Soul</h3>
+                  <h3 class="lang-hi">सुरमई शाम</h3>
+                  <p class="lang-en">Unplugged college session nights.</p>
+                  <p class="lang-hi">कॉलेज के दिनों की शाम के सुर।</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="gallery-img-box">
+                  <img src="assets/gallery_2.png" alt="Concert Stage">
+                </div>
+                <div class="gallery-caption">
+                  <h3 class="lang-en">Stadium Rock</h3>
+                  <h3 class="lang-hi">स्टेडियम रॉक</h3>
+                  <p class="lang-en">Electric headliner set close-up.</p>
+                  <p class="lang-hi">इलेक्ट्रिक मुख्य हेडलाइनर क्लोज-अप।</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="gallery-img-box">
+                  <img src="assets/aaradhya_band.png" alt="The Band Aradhya Photo">
+                </div>
+                <div class="gallery-caption">
+                  <h3 class="lang-en">The Band Aradhya</h3>
+                  <h3 class="lang-hi">द बैंड आराध्य</h3>
+                  <p class="lang-en">Live stage performance lineup.</p>
+                  <p class="lang-hi">लाइव मंच प्रदर्शन लाइनअप।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 8: Merchandise Store -->
+        <section id="store" class="panel-store">
+          <div class="panel-inner">
+            <div class="store-intro">
+              <h2 class="section-title text-left">
+                <span class="lang-en">Official Store</span>
+                <span class="lang-hi">आधिकारिक स्टोर</span>
+              </h2>
+              <p class="lang-en">Get exclusive official vinyl plates and limited-run merch delivered to your doorstep.</p>
+              <p class="lang-hi">विशेष रूप से निर्मित आधिकारिक विनाइल प्लेट और मर्चेंडाइज सीधे अपने घर मंगवाएं।</p>
+              <div class="store-graphics">
+                <i class="bi bi-vinyl"></i>
+              </div>
+            </div>
+
+            <div class="store-grid">
+              <!-- Products generated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 9: EPK -->
+        <section id="epk" class="panel-epk">
+          <div class="panel-inner">
+            <div class="epk-sidebar">
+              <h2 class="section-title text-left">EPK</h2>
+              <div class="epk-photo-box"></div>
+              
+              <div class="epk-quick-downloads glass-panel">
+                <h3 class="lang-en">Press Materials</h3>
+                <h3 class="lang-hi">प्रेस सामग्री</h3>
+                <a href="#" class="dl-link" onclick="event.preventDefault(); alert('Press Photos Download Sim');">
+                  <span class="lang-en">Download Press Photos</span><span class="lang-hi">प्रेस फोटो डाउनलोड करें</span>
+                  <i class="bi bi-download"></i>
+                </a>
+                <a href="#" class="dl-link" onclick="event.preventDefault(); alert('Tech Rider PDF Download Sim');">
+                  <span class="lang-en">Download Tech Rider (PDF)</span><span class="lang-hi">तकनीकी राइडर डाउनलोड</span>
+                  <i class="bi bi-file-earmark-pdf"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="epk-main glass-panel">
+              <div class="epk-tabs">
+                <button class="epk-tab-btn active" data-tab="bio"><span class="lang-en">Biography</span><span class="lang-hi">जीवनी</span></button>
+                <button class="epk-tab-btn" data-tab="rider"><span class="lang-en">Stage Rider Map</span><span class="lang-hi">स्टेज राइडर मानचित्र</span></button>
+                <button class="epk-tab-btn" data-tab="stats"><span class="lang-en">Show Statistics</span><span class="lang-hi">कंसर्ट आंकड़े</span></button>
+              </div>
+
+              <!-- Bio Pane -->
+              <div class="epk-tab-pane active" id="epk-bio">
+                <div class="epk-bio-text">
+                  <p class="lang-en">Vocalist <strong>Akshay Mishra</strong> fronts the high-energy fusion group <strong>The Band Aradhya</strong>. Study-trained classically for 8 years, Akshay blends traditional Hindustani ragas with rock progressions.</p>
+                  <p class="lang-hi">गायक <strong>अक्षय मिश्रा</strong> हाई-एनर्जी फ्यूजन समूह <strong>द बैंड आराध्य</strong> के प्रमुख गायक हैं। ८ साल तक संगीत की शास्त्रीय तालीम हासिल करने के बाद, अक्षय पारंपरिक हिंदुस्तानी रागों को समकालीन रॉक के साथ मिलाते हैं।</p>
+                  
+                  <p class="lang-en">His early college acoustic sessions under the band Ruhaniyat built a massive fan following, leading to major national music festivals and arena concert tours.</p>
+                  <p class="lang-hi">बैंड रूहानियत के तहत उनके शुरुआती कॉलेज सत्रों ने एक बड़ी प्रशंसक संख्या का निर्माण किया, जिसके बाद देश भर में बड़े संगीत समारोहों और एरेना दौरों का सिलसिला शुरू हुआ।</p>
+                  
+                  <blockquote class="epk-quote">
+                    <p class="lang-en">"Akshay Mishra and The Band Aradhya deliver stadium-scale rock energy with a deep classical soul." — Rolling Stone India</p>
+                    <p class="lang-hi">"अक्षय मिश्रा और द बैंड आराध्य एक गहरे शास्त्रीय रस के साथ स्टेडियम-स्तर की रॉक ऊर्जा प्रदान करते हैं।" — रोलिंग स्टोन इंडिया</p>
+                  </blockquote>
+                </div>
+              </div>
+
+              <!-- Stage Rider Map -->
+              <div class="epk-tab-pane" id="epk-rider">
+                <p class="lang-en">Interactive Stage Layout requirements for audio engineers and technical organizers.</p>
+                <p class="lang-hi">ऑडियो इंजीनियरों और तकनीकी आयोजकों के लिए स्टेज लेआउट योजना।</p>
+                <div class="stage-plot-box">
+                  <div class="stage-floor">
+                    <div class="stage-element stage-guitar">Guitar DI</div>
+                    <div class="stage-element stage-mic">Lead Vocals (Akshay)</div>
+                    <div class="stage-element stage-ambient-lights">Drums / Percussion</div>
+                    <div class="stage-monitors">
+                      <div class="stage-element">Wedge L</div>
+                      <div class="stage-element">Wedge R</div>
+                    </div>
+                  </div>
+                  <span class="stage-plot-legend">Stage Plot Map (Aradhya Concert Setup)</span>
+                </div>
+              </div>
+
+              <!-- Stats Pane -->
+              <div class="epk-tab-pane" id="epk-stats">
+                <div class="epk-stat-grid">
+                  <div class="stat-card">
+                    <div class="stat-number">1.2M+</div>
+                    <div class="stat-label lang-en">Spotify Streams</div>
+                    <div class="stat-label lang-hi">स्पॉटिफ़ाई स्ट्रीम</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-number">25K+</div>
+                    <div class="stat-label lang-en">YouTube Subscribers</div>
+                    <div class="stat-label lang-hi">यूट्यूब सब्सक्राइबर</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label lang-en">Concerts Done</div>
+                    <div class="stat-label lang-hi">लाइव शो किये</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 10: Contact & Footer -->
+        <section id="contact" class="panel-contact">
+          <div class="panel-inner">
+            <div class="contact-left">
+              <h2 class="section-title text-left">
+                <span class="lang-en">Get In Touch</span>
+                <span class="lang-hi">संपर्क करें</span>
+              </h2>
+              <div class="contact-details-list">
+                <div class="contact-info-item">
+                  <i class="bi bi-envelope"></i>
+                  <div>
+                    <h4 class="lang-en">Bookings & Press</h4>
+                    <h4 class="lang-hi">बुकिंग और प्रेस</h4>
+                    <p>bookings@akshaymishramusic.com</p>
+                  </div>
+                </div>
+                <div class="contact-info-item">
+                  <i class="bi bi-geo-alt"></i>
+                  <div>
+                    <h4 class="lang-en">Management HQ</h4>
+                    <h4 class="lang-hi">प्रबंधन मुख्यालय</h4>
+                    <p>Mishra Soundscapes, Khar West, Mumbai</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Newsletter Sign-up Card -->
+              <div class="newsletter-card glass-panel">
+                <h3 class="lang-en">Join the Inner Circle</h3>
+                <h3 class="lang-hi">इनर सर्कल में शामिल हों</h3>
+                <p class="lang-en">Subscribe for early access to concert tickets, demo rehearsals, and tour announcements.</p>
+                <p class="lang-hi">कॉन्सर्ट टिकट, डेमो रिहर्सल और टूर घोषणाओं तक जल्दी पहुंच के लिए सदस्यता लें।</p>
+                <form class="newsletter-form" id="newsletter-form">
+                  <input type="email" class="form-input" placeholder="Email Address / ईमेल पता" required>
+                  <button type="submit" class="btn-primary-pill"><span class="lang-en">Subscribe</span><span class="lang-hi">सदस्य बनें</span></button>
+                </form>
+              </div>
+            </div>
+
+            <div class="contact-right">
+              <div class="contact-form-card glass-panel">
+                <h3 class="lang-en">Send A Message</h3>
+                <h3 class="lang-hi">एक संदेश भेजें</h3>
+                <form class="contact-form" id="main-contact-form">
+                  <div class="form-group">
+                    <label for="form-name"><span class="lang-en">Name</span><span class="lang-hi">नाम</span></label>
+                    <input type="text" id="form-name" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="form-email"><span class="lang-en">Email</span><span class="lang-hi">ईमेल</span></label>
+                    <input type="email" id="form-email" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="form-message"><span class="lang-en">Your Message</span><span class="lang-hi">आपका संदेश</span></label>
+                    <textarea id="form-message" class="form-input" rows="4" required></textarea>
+                  </div>
+                  <button type="submit" class="btn-primary-pill"><span class="lang-en">Send</span><span class="lang-hi">भेजें</span></button>
+                </form>
+              </div>
+
+              <!-- Minimal rotated horizontal footer inside the panel -->
+              <div class="horizontal-footer">
+                <div class="footer-logo">AKSHAY MISHRA</div>
+                <div class="footer-socials">
+                  <a href="https://youtube.com" target="_blank"><i class="bi bi-youtube"></i></a>
+                  <a href="https://instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+                  <a href="https://spotify.com" target="_blank"><i class="bi bi-spotify"></i></a>
+                </div>
+                <div class="footer-credits">
+                  <p>&copy; 2026 Akshay Mishra & The Band Aradhya.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
+    </div>
+  </div>
 
-      <!-- Embedded Video Gallery -->
-      <h3 class="reveal-element" style="font-family: var(--font-headers); text-align:center; font-size: 1.8rem; margin-top: 50px;">Live Performance Highlights</h3>
-      <div class="videos-grid">
-        <!-- Live Video 1 (Interactive Mock Video Card with YouTube Embed Layout) -->
-        <div class="video-card glass-panel reveal-element reveal-delay-1">
-          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="The Band Aradhya - Malang 2026 Live Concert Tour" allowfullscreen></iframe>
-        </div>
-        <!-- Live Video 2 -->
-        <div class="video-card glass-panel reveal-element reveal-delay-2">
-          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="The Band Aradhya - Studio Session Unplugged" allowfullscreen></iframe>
-        </div>
-      </div>
+  <!-- Reusable Modal Overlay (Ticketing, Quick View) -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" aria-label="Close Dialog"><i class="bi bi-x-lg"></i></button>
+      <div class="modal-header-banner"></div>
+      <div class="modal-body"></div>
     </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-secondary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Live Gallery Section -->
-  <section id="gallery" style="background-color: var(--bg-secondary);">
-    <div class="container">
-      <h2 class="section-title reveal-element">Live Moments</h2>
-      <p class="reveal-element reveal-delay-1" style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: -30px auto 40px; font-size: 1.05rem;">Capturing the raw energy, emotion, and soundscapes of Akshay Mishra and The Band Aradhya live on stage.</p>
-      
-      <div class="gallery-grid">
-        <!-- Card 1 -->
-        <div class="gallery-card glass-panel glow-hover reveal-element reveal-delay-1">
-          <div class="gallery-img-box">
-            <img src="assets/akshay_mishra.png" alt="Akshay Mishra - Live Solo">
-          </div>
-          <div class="gallery-caption">
-            <h3>Lead Vocalist</h3>
-            <p>Malang Fest 2026 Headliner</p>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="gallery-card glass-panel glow-hover reveal-element reveal-delay-2">
-          <div class="gallery-img-box">
-            <img src="assets/gallery_1.png" alt="Akshay Mishra - Acoustic Session">
-          </div>
-          <div class="gallery-caption">
-            <h3>Acoustic Soul</h3>
-            <p>Unplugged Night Performance</p>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="gallery-card glass-panel glow-hover reveal-element reveal-delay-3">
-          <div class="gallery-img-box">
-            <img src="assets/gallery_2.png" alt="Akshay Mishra - Rock Concert">
-          </div>
-          <div class="gallery-caption">
-            <h3>Stadium Rock</h3>
-            <p>Live Fusion Rock Concert</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-primary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Store Section -->
-  <section id="store">
-    <div class="container">
-      <h2 class="section-title reveal-element">Official Store</h2>
-      <p class="reveal-element reveal-delay-1" style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: -30px auto 40px; font-size: 1.05rem;">Get exclusive official merchandise and limited-run vinyl prints delivered directly to your doorstep.</p>
-      
-      <div class="store-grid">
-        <!-- Products generated by JS -->
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-secondary"></path>
-      </svg>
-    </div>
-  </section>
+  </div>
 
   <!-- Sliding Cart Drawer Container -->
   <div class="cart-overlay" id="cart-overlay"></div>
   <div class="cart-drawer" id="cart-drawer">
     <div class="cart-header">
-      <h2>Shopping Bag</h2>
+      <h2><span class="lang-en">Shopping Bag</span><span class="lang-hi">शॉपिंग बैग</span></h2>
       <button class="cart-close-btn" id="btn-close-cart" aria-label="Close Cart"><i class="bi bi-x-lg"></i></button>
     </div>
     
@@ -465,271 +583,12 @@
     
     <div class="cart-footer">
       <div class="cart-subtotal-row">
-        <span>Subtotal</span>
+        <span><span class="lang-en">Subtotal</span><span class="lang-hi">कुल योग</span></span>
         <span class="cart-subtotal-price">₹0</span>
       </div>
-      <button class="btn-primary btn-checkout" id="btn-checkout-cart">Proceed to Checkout</button>
-    </div>
-  </div>
-
-  <!-- EPK (Electronic Press Kit) Section -->
-  <section id="epk" style="background-color: var(--bg-secondary);">
-    <div class="container">
-      <h2 class="section-title reveal-element">Electronic Press Kit (EPK)</h2>
-      
-      <div class="epk-layout">
-        <!-- Left EPK Side Column -->
-        <div class="epk-sidebar reveal-element">
-          <div class="epk-photo-card glow-hover"></div>
-          
-          <div class="epk-quick-downloads glass-panel">
-            <h3>Press Materials</h3>
-            <a href="#" class="dl-link" download onclick="event.preventDefault(); alert('Press kit ZIP download simulated.');">
-              <span>Download Official Press Photos</span>
-              <i class="bi bi-download"></i>
-            </a>
-            <a href="#" class="dl-link" download onclick="event.preventDefault(); alert('Technical Rider PDF download simulated.');">
-              <span>Download Live Tech Rider</span>
-              <i class="bi bi-file-earmark-pdf"></i>
-            </a>
-            <a href="#" class="dl-link" download onclick="event.preventDefault(); alert('Promo Bio text file download simulated.');">
-              <span>Download Stage Rider Bio (.txt)</span>
-              <i class="bi bi-file-earmark-text"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right EPK Main Column -->
-        <div class="epk-main glass-panel reveal-element reveal-delay-2" style="padding: 40px; border-radius: 16px;">
-          <!-- EPK Navigation Tabs -->
-          <div class="epk-tabs">
-            <button class="epk-tab-btn active" data-tab="bio">Biography</button>
-            <button class="epk-tab-btn" data-tab="rider">Stage & Rider Plot</button>
-            <button class="epk-tab-btn" data-tab="stats">Show Stats</button>
-          </div>
-
-          <!-- EPK Tab Content Panes -->
-          <!-- Biography -->
-          <div class="epk-tab-pane active" id="epk-bio">
-            <div class="epk-bio-text">
-              <p>Fronted by the versatile lead vocalist <strong>Akshay Mishra</strong>, the independent group <strong>The Band Aradhya</strong> is renowned for their high-energy festival headlining shows and soulful indie-rock fusion sets. Akshay Mishra first gained local recognition in Bhopal during his early college days with the acoustic unplugged project <strong>Ruhaniyat</strong>, performing at venues like The Brown Sugar and Socialite Seven.</p>
-              <p>After graduating classically from Bhatkhande Sangeet Mahavidyalaya, Akshay formed The Band Aradhya, merging traditional classical structures with contemporary guitar progressions and intense rhythm sections. Their headline show at the grand <em>Malang Fest 2026</em> (RKDF Dental College) cemented their reputation as a premier live act.</p>
-              <h4 style="margin-top: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">Key Editorial Press Quotes</h4>
-              <blockquote style="font-style: italic; border-left: 3px solid var(--accent-gold); padding-left: 15px; margin: 10px 0; color: var(--text-secondary);">
-                "Akshay Mishra and The Band Aradhya bring a stadium-level rock energy while maintaining a deep, classical-soul core that captivates audiences." — <strong>Rolling Stone India</strong>
-              </blockquote>
-              <blockquote style="font-style: italic; border-left: 3px solid var(--accent-gold); padding-left: 15px; margin: 10px 0; color: var(--text-secondary);">
-                "A visual and acoustic masterpiece. Their Malang Fest headline show was a tour de force." — <strong>The Times of India</strong>
-              </blockquote>
-            </div>
-          </div>
-
-          <!-- Stage Tech Rider Plot -->
-          <div class="epk-tab-pane" id="epk-rider">
-            <div class="rider-section">
-              <p style="color: var(--text-secondary); font-size: 0.95rem;">This interactive stage plot details Akshay's live setup requirements for acoustic performances. Essential for audio engineers and venue crew.</p>
-              
-              <!-- Interactive Visual Stage Map representation -->
-              <div class="stage-plot-box">
-                <div class="stage-floor">
-                  <div class="stage-element stage-guitar">Lead/Rhythm Guitars</div>
-                  <div class="stage-element stage-mic">Akshay Mishra (Vocal Mic)</div>
-                  <div class="stage-element stage-ambient-lights">Drum Kit / Bass DI</div>
-                  <div class="stage-monitors">
-                    <div class="stage-element">Monitor Wedge L</div>
-                    <div class="stage-element">Monitor Wedge R</div>
-                  </div>
-                </div>
-                <span class="stage-plot-legend">Stage Plot Map Layout (Aradhya Live Concert Edition)</span>
-              </div>
-              
-              <h4 style="margin-top: 15px; color:#ffffff;">Core Technical Requirements:</h4>
-              <ul style="padding-left: 20px; color: var(--text-secondary); display:flex; flex-direction:column; gap:8px; font-size:0.9rem;">
-                <li><strong>PA System:</strong> Professional stereo system (d&b, L-Acoustics or equivalent) capable of balanced, high-resolution acoustics.</li>
-                <li><strong>Input Channels:</strong> 1x Vocal Mic, 1x Acoustic Guitar (Stereo DI), 1x Ambient Stage Reverb DI.</li>
-                <li><strong>Lighting:</strong> Warm amber key lights, candlelit ambiance (venue approved electronic safety candles supplied by artist). Minimal flashing strobe lighting.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Show Stats -->
-          <div class="epk-tab-pane" id="epk-stats">
-            <p style="color: var(--text-secondary);">Akshay Mishra's audience outreach and digital performance analytics across streaming platforms and touring schedules.</p>
-            <div class="epk-stat-grid">
-              <div class="stat-card glass-panel">
-                <div class="stat-number">1.2M+</div>
-                <div class="stat-label">Spotify Streams</div>
-              </div>
-              <div class="stat-card glass-panel">
-                <div class="stat-number">25K+</div>
-                <div class="stat-label">Active YouTube Subs</div>
-              </div>
-              <div class="stat-card glass-panel">
-                <div class="stat-number">40+</div>
-                <div class="stat-label">Concerts Performed</div>
-              </div>
-            </div>
-            
-            <h4 style="margin-top: 30px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">Key Performance Markets</h4>
-            <div style="display:flex; justify-content:space-between; margin-top:15px; color: var(--text-secondary); font-size:0.95rem;">
-              <span>1. New Delhi (Kamani Auditorium)</span>
-              <span>2. Mumbai (NCPA Tata Theatre)</span>
-              <span>3. Bengaluru (Chowdiah Memorial)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-primary"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Contact & Newsletter Section -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title reveal-element">Get In Touch</h2>
-      
-      <div class="contact-grid">
-        <!-- Left Info & Newsletter column -->
-        <div class="contact-info-block reveal-element">
-          <div class="contact-details-list">
-            <!-- Item 1 -->
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
-              <div class="contact-info-text">
-                <h4>Booking & General Inquiries</h4>
-                <p><a href="mailto:bookings@akshaymishramusic.com">bookings@akshaymishramusic.com</a></p>
-              </div>
-            </div>
-            
-            <!-- Item 2 -->
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="bi bi-megaphone-fill"></i></div>
-              <div class="contact-info-text">
-                <h4>Press & Public Relations</h4>
-                <p><a href="mailto:press@akshaymishramusic.com">press@akshaymishramusic.com</a></p>
-              </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
-              <div class="contact-info-text">
-                <h4>Management Headquarters</h4>
-                <p>Mishra Soundscapes, Khar West, Mumbai, Maharashtra - 400052</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elegant Newsletter Sign-up card -->
-          <div class="newsletter-card glass-panel glow-hover">
-            <h3>Join The Inner Circle</h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">Subscribe to Akshay's private mailing list for early access to concert tickets, exclusive demos, and unreleased studio rehearsals.</p>
-            
-            <form class="newsletter-form" id="newsletter-form">
-              <div class="form-group-compact">
-                <input type="email" class="form-input" placeholder="Your Email Address" required aria-label="Email Address">
-              </div>
-              <button type="submit" class="btn-primary" style="padding: 12px 24px; border-radius: 8px;">Subscribe</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Right Inquiry Form column -->
-        <div class="contact-form-card glass-panel reveal-element reveal-delay-2">
-          <h3 style="font-family: var(--font-headers); font-size: 1.4rem; margin-bottom: 25px; color: var(--accent-gold);">Send A Message</h3>
-          
-          <form class="contact-form" id="main-contact-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="form-name">Full Name</label>
-                <input type="text" id="form-name" class="form-input" placeholder="e.g. Rahul MISHRA" required>
-              </div>
-              
-              <div class="form-group">
-                <label for="form-email">Email Address</label>
-                <input type="email" id="form-email" class="form-input" placeholder="e.g. rahul@example.com" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="form-subject">Subject Type</label>
-              <select id="form-subject" class="form-input" style="background-color: var(--bg-tertiary);" required>
-                <option value="" disabled selected>Select an option</option>
-                <option value="booking">Concert / Festival Booking</option>
-                <option value="press">Press / Interview Inquiry</option>
-                <option value="collab">Creative Collaboration</option>
-                <option value="fan">Just Saying Hello</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="form-message">Your Message</label>
-              <textarea id="form-message" class="form-input" placeholder="Share your message or booking project specifications..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary" style="border-radius: 8px; margin-top: 10px;">Send Message</button>
-          </form>
-        </div>
-      </div>
-    </div>
-    <!-- Section Divider -->
-    <div class="section-divider">
-      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.05,22,78.2,39.26,134.4,77.72,192.17,86.29,258.89,78.53A682.09,682.09,0,0,1,321.39,56.44Z" class="shape-fill-footer"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- Global Footer -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-logo">
-        AKSHAY <span>MISHRA</span>
-      </div>
-      
-      <div class="footer-nav">
-        <a href="#home">Home</a>
-        <a href="#story">Story</a>
-        <a href="band.html">The Band</a>
-        <a href="#genres">Genres</a>
-        <a href="#tour">Tour</a>
-        <a href="#music">Music</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#store">Store</a>
-        <a href="#epk">EPK</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <div class="footer-socials">
-        <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://spotify.com" target="_blank" aria-label="Spotify"><i class="bi bi-spotify"></i></a>
-        <a href="https://soundcloud.com" target="_blank" aria-label="SoundCloud"><i class="bi bi-soundcloud"></i></a>
-        <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
-      </div>
-
-      <div class="footer-credits">
-        <p>&copy; 2026 Akshay Mishra & The Band Aradhya. All rights reserved. Designed for Malang 2026.</p>
-        <p style="margin-top: 5px; opacity: 0.5; font-size: 0.75rem;">All trademarks and brands belong to their respective owners.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Reusable Modal Dialog Overlay (Ticketing, Quick View) -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-container glass-panel">
-      <button class="modal-close-btn" aria-label="Close Dialog"><i class="bi bi-x-lg"></i></button>
-      <div class="modal-header-banner">
-        <!-- Set by JS -->
-      </div>
-      <div class="modal-body">
-        <!-- Set by JS -->
-      </div>
+      <button class="btn-primary-pill btn-checkout" id="btn-checkout-cart">
+        <span class="lang-en">Proceed to Checkout</span><span class="lang-hi">चेकआउट करें</span>
+      </button>
     </div>
   </div>
 

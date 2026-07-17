@@ -1,7 +1,7 @@
 {
-  "name": "akshay-sharma-website",
+  "name": "akshay-mishra-website",
   "version": "1.0.0",
-  "description": "Official Website for singer Akshay Sharma",
+  "description": "Official Website for singer Akshay Mishra",
   "main": "index.html",
   "scripts": {
     "dev": "vite",

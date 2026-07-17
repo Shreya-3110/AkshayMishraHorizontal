@@ -1,27 +1,30 @@
 /**
  * Akshay Mishra Portfolio Website
- * Core Logic & Interactive Elements
+ * Core Logic & Interactive Horizontal Elements
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- STATE MANAGEMENT ---
   const state = {
+    lang: localStorage.getItem('lang') || 'en',
     audio: {
       isPlaying: false,
       currentTrackIndex: 0,
       currentTime: 0,
-      duration: 225, // default 3m 45s in seconds
+      duration: 260,
       volume: 0.8,
       synthInterval: null,
       timeTicker: null,
       audioCtx: null,
       tracks: [
         {
-          title: "Malang (Live)",
-          album: "Malang Fest 2026",
+          title_en: "Malang (Live)",
+          title_hi: "मलंग (लाइव)",
+          album_en: "Malang Fest 2026",
+          album_hi: "मलंग फेस्ट २०२६",
           duration: "04:20",
           durationSec: 260,
-          lyrics: [
+          lyrics_en: [
             { time: 0, text: "[Concert Crowd Roaring - High Energy Guitar Riff]" },
             { time: 10, text: "Malang Malang main Malang Malang..." },
             { time: 22, text: "Dil mera bole Malang Malang..." },
@@ -39,14 +42,35 @@ document.addEventListener('DOMContentLoaded', () => {
             { time: 170, text: "Main Malang Malang, tere ishq mein Malang..." },
             { time: 183, text: "Har raasta hai ab tere sang..." },
             { time: 200, text: "[Crowd Singing Along - Outro]" }
+          ],
+          lyrics_hi: [
+            { time: 0, text: "[कंसर्ट भीड़ का शोर - हाई एनर्जी गिटार रिफ]" },
+            { time: 10, text: "मलंग मलंग मैं मलंग मलंग..." },
+            { time: 22, text: "दिल मेरा बोले मलंग मलंग..." },
+            { time: 35, text: "तेरे इश्क़ में यारा मलंग मलंग..." },
+            { time: 48, text: "बेपरवाह होकर उड़ता फिरूँ..." },
+            { time: 60, text: "[कोरस]" },
+            { time: 65, text: "मैं मलंग मलंग, तेरे इश्क़ में मलंग..." },
+            { time: 78, text: "हर रास्ता है अब तेरे संग..." },
+            { time: 92, text: "[गिटार सोलो - इलेक्ट्रिक हैवी डिस्टॉर्शन]" },
+            { time: 115, text: "सुबह से शब तक है तेरा सुरूर..." },
+            { time: 128, text: "अब तो मिटा दे दिल की दूरी..." },
+            { time: 140, text: "दुनिया भुला के नाचूँ यहाँ..." },
+            { time: 152, text: "तेरे बिना सूना है जहाँ..." },
+            { time: 165, text: "[कोरस]" },
+            { time: 170, text: "मैं मलंग मलंग, तेरे इश्क़ में मलंग..." },
+            { time: 183, text: "हर रास्ता है अब तेरे संग..." },
+            { time: 200, text: "[भीड़ साथ गा रही है - आउट्रो]" }
           ]
         },
         {
-          title: "Aradhya (Theme)",
-          album: "The Band Aradhya",
+          title_en: "Aradhya (Theme)",
+          title_hi: "आराध्य (थीम)",
+          album_en: "The Band Aradhya",
+          album_hi: "द बैंड आराध्य",
           duration: "03:52",
           durationSec: 232,
-          lyrics: [
+          lyrics_en: [
             { time: 0, text: "[Flute & Tabla Intro - Traditional Fusion]" },
             { time: 15, text: "Tu hi hai meri aradhya, tu hi meri saadhna..." },
             { time: 28, text: "Tere charno mein meri pehli prarthna..." },
@@ -64,14 +88,35 @@ document.addEventListener('DOMContentLoaded', () => {
             { time: 183, text: "Aradhya! Meri rooh ka sahara..." },
             { time: 198, text: "Tu hi hai roshni, tu hi hai sitara..." },
             { time: 220, text: "[Calm Keyboard Outro]" }
+          ],
+          lyrics_hi: [
+            { time: 0, text: "[बांसुरी और तबला परिचय - पारंपरिक फ्यूजन]" },
+            { time: 15, text: "तू ही है मेरी आराध्य, तू ही मेरी साधना..." },
+            { time: 28, text: "तेरे चरणों में मेरी पहली प्रार्थना..." },
+            { time: 42, text: "सुरों की नदिया में बहता चला मैं..." },
+            { time: 55, text: "तेरे ही गीतों को गाता चला मैं..." },
+            { time: 68, text: "[कोरस]" },
+            { time: 73, text: "आराध्य! मेरी रूह का सहारा..." },
+            { time: 88, text: "तू ही है रोशनी, तू ही है सितारा..." },
+            { time: 105, text: "[बांसुरी सोलो - भावपूर्ण राग भैरवी फ्यूजन]" },
+            { time: 125, text: "कोरे से कागज़ पे लिखी तेरी दास्तान..." },
+            { time: 138, text: "तूने बनाया है मेरा आसमान..." },
+            { time: 152, text: "तेरे बिन अधूरा है मेरा संगीत..." },
+            { time: 165, text: "तू ही है सरगम, तू ही है प्रीत..." },
+            { time: 178, text: "[कोरस]" },
+            { time: 183, text: "आराध्य! मेरी रूह का सहारा..." },
+            { time: 198, text: "तू ही है रोशनी, तू ही है सितारा..." },
+            { time: 220, text: "[शांत कीबोर्ड आउट्रो]" }
           ]
         },
         {
-          title: "Ruhaniyat (Unplugged)",
-          album: "Early College Sessions",
+          title_en: "Ruhaniyat (Unplugged)",
+          title_hi: "रूहानियत (अनप्लग्ड)",
+          album_en: "Early College Sessions",
+          album_hi: "कॉलेज के दिनों के सत्र",
           duration: "03:18",
           durationSec: 198,
-          lyrics: [
+          lyrics_en: [
             { time: 0, text: "[Acoustic Guitar & Flute Intro]" },
             { time: 12, text: "Raat andheri hai, par dil mein umeed hai..." },
             { time: 25, text: "Ruhaniyat ki mehfil mein khoya naseeb hai..." },
@@ -88,14 +133,34 @@ document.addEventListener('DOMContentLoaded', () => {
             { time: 165, text: "[Chorus]" },
             { time: 170, text: "Yeh ruhaniyat, tera mera rishta..." },
             { time: 182, text: "Jaise aasmaan se utra koi farishta..." }
+          ],
+          lyrics_hi: [
+            { time: 0, text: "[ध्वनिक गिटार और बांसुरी परिचय]" },
+            { time: 12, text: "रात अंधेरी है, पर दिल में उम्मीद है..." },
+            { time: 25, text: "रूहानियत की महफिल में खोया नसीब है..." },
+            { time: 38, text: "धीरे से आकर कोई कानों में बोले..." },
+            { time: 50, text: "अपने परों को तू अब तो खोले..." },
+            { time: 62, text: "[कोरस]" },
+            { time: 67, text: "यह रूहानियत, तेरा मेरा रिश्ता..." },
+            { time: 80, text: "जैसे आसमान से उतरा कोई फरिश्ता..." },
+            { time: 95, text: "[बांसुरी ब्रिज - सुखदायक ध्वनि]" },
+            { time: 115, text: "काली घटाओं से लड़ना सीखा है..." },
+            { time: 127, text: "मोहब्बत बनकर हमने जलना सीखा है..." },
+            { time: 140, text: "सुबह की किरण अब दूर नहीं है..." },
+            { time: 152, text: "ख्वाबों का टूटना मंजूर नहीं है..." },
+            { time: 165, text: "[कोरस]" },
+            { time: 170, text: "यह रूहानियत, तेरा मेरा रिश्ता..." },
+            { time: 182, text: "जैसे आसमान से उतरा कोई फरिश्ता..." }
           ]
         },
         {
-          title: "Safar (The Journey)",
-          album: "Safar EP",
+          title_en: "Safar (The Journey)",
+          title_hi: "सफर (द जर्नी)",
+          album_en: "Safar EP",
+          album_hi: "सफर ईपी",
           duration: "04:12",
           durationSec: 252,
-          lyrics: [
+          lyrics_en: [
             { time: 0, text: "[Melodic Piano Intro]" },
             { time: 15, text: "Kore se panno pe likhi ek kahani..." },
             { time: 28, text: "Safar ki shuruat hai, baatein puraani..." },
@@ -113,6 +178,25 @@ document.addEventListener('DOMContentLoaded', () => {
             { time: 183, text: "Safar hi meri manzil, safar hi sahara..." },
             { time: 198, text: "Is behte darya ka main hoon kinara..." },
             { time: 220, text: "[Violin & Piano Outro]" }
+          ],
+          lyrics_hi: [
+            { time: 0, text: "[मधुर पियानो परिचय]" },
+            { time: 15, text: "कोरे से पन्नों पे लिखी एक कहानी..." },
+            { time: 28, text: "सफर की शुरुआत है, बातें पुरानी..." },
+            { time: 42, text: "हम चल पड़े हैं अकेली सड़क पे..." },
+            { time: 55, text: "सितारों की रोशनी चमके फलक पे..." },
+            { time: 68, text: "[कोरस]" },
+            { time: 73, text: "सफर ही मेरी मंज़िल, सफर ही सहारा..." },
+            { time: 88, text: "इस बहते दरिया का मैं हूँ किनारा..." },
+            { time: 105, text: "[गिटार आर्पेगियो सोलो]" },
+            { time: 125, text: "हवाओं का रुख भी बदलने लगा है..." },
+            { time: 138, text: "मेरा यह दिल अब संभलने लगा है..." },
+            { time: 152, text: "कदम थक न जाएँ, रुकेंगे नहीं हम..." },
+            { time: 165, text: "हर मुश्किल को हँसकर सहेंगे अभी हम..." },
+            { time: 178, text: "[कोरस]" },
+            { time: 183, text: "सफर ही मेरी मंज़िल, सफर ही सहारा..." },
+            { time: 198, text: "इस बहते दरिया का मैं हूँ किनारा..." },
+            { time: 220, text: "[वायलिन और पियानो आउट्रो]" }
           ]
         }
       ]
@@ -121,35 +205,47 @@ document.addEventListener('DOMContentLoaded', () => {
       products: [
         {
           id: 1,
-          name: "Aradhya Limited Edition Vinyl",
-          category: "Music & Vinyl",
+          name_en: "Aradhya Limited Edition Vinyl",
+          name_hi: "आराध्य लिमिटेड एडिशन विनाइल",
+          category_en: "Music & Vinyl",
+          category_hi: "संगीत और विनाइल",
           price: 1999,
           image: "assets/merch_vinyl.png",
-          description: "180g heavy-weight black wax vinyl containing all tracks from The Band Aradhya. Features silver foil-printed sleeve art and lyric sheets."
+          description_en: "180g heavy-weight black wax vinyl containing all tracks from The Band Aradhya. Features silver foil-printed sleeve art and lyric sheets.",
+          description_hi: "द बैंड आराध्य के सभी गानों से युक्त १८० ग्राम वजनदार ब्लैक वैक्स विनाइल प्लेट। इसमें सिल्वर फॉयल-प्रिंटेड आस्तीन कला और गीत पत्रक शामिल हैं।"
         },
         {
           id: 2,
-          name: "Signature Malang Fest Hoodie",
-          category: "Apparel",
+          name_en: "Signature Malang Fest Hoodie",
+          name_hi: "सिग्नेचर मलंग फेस्ट हुडी",
+          category_en: "Apparel",
+          category_hi: "कपड़े",
           price: 2499,
           image: "assets/merch_hoodie.png",
-          description: "Premium black cotton blend hoodie. Features 'The Band Aradhya Malang Live' printed in elegant gold and red script. Super soft inner lining, double-lined hood, and customized drawstrings."
+          description_en: "Premium black cotton blend hoodie. Features 'The Band Aradhya Malang Live' printed in elegant gold and red script. Super soft inner lining, double-lined hood, and customized drawstrings.",
+          description_hi: "प्रीमियम काले कपास मिश्रण हुडी। सुरुचिपूर्ण सोने और लाल लिपि में मुद्रित 'द बैंड आराध्य मलंग लाइव' की विशेषता।"
         },
         {
           id: 3,
-          name: "Aradhya Guitar Picks (Set of 5)",
-          category: "Accessories",
+          name_en: "Aradhya Guitar Picks (Set of 5)",
+          name_hi: "आराध्य गिटार पिक्स (५ का सेट)",
+          category_en: "Accessories",
+          category_hi: "सामान",
           price: 499,
           image: "assets/album_cover.png",
-          description: "Premium celluloid guitar picks. Features gold foil embossing of the Aradhya monogram. Set includes various thicknesses suitable for electric and acoustic playing."
+          description_en: "Premium celluloid guitar picks. Features gold foil embossing of the Aradhya monogram. Set includes various thicknesses suitable for electric and acoustic playing.",
+          description_hi: "प्रीमियम सेल्युलाइड गिटार पिक्स। आराध्य मोनोग्राम के सोने की पन्नी एम्बॉसिंग की विशेषता।"
         },
         {
           id: 4,
-          name: "Malang Fest Live Concert Poster",
-          category: "Art & Posters",
+          name_en: "Malang Fest Live Concert Poster",
+          name_hi: "मलंग फेस्ट लाइव कंसर्ट पोस्टर",
+          category_en: "Art & Posters",
+          category_hi: "कला और पोस्टर",
           price: 799,
           image: "assets/hero_stage.png",
-          description: "A3 size matte-finish poster featuring the official Malang Fest 2026 concert design with Akshay Mishra and The Band Aradhya on stage."
+          description_en: "A3 size matte-finish poster featuring the official Malang Fest 2026 concert design with Akshay Mishra and The Band Aradhya on stage.",
+          description_hi: "A3 आकार का मैट-फिनिश पोस्टर जिसमें मंच पर अक्षय मिश्रा और द बैंड आराध्य के साथ आधिकारिक मलंग फेस्ट 2026 कॉन्सर्ट डिजाइन है।"
         }
       ],
       cart: []
@@ -165,13 +261,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Set Language initial body class
+  document.body.className = `lang-${state.lang}`;
+
   // --- SELECTORS ---
   const el = {
     // Navigation
-    navbar: document.querySelector('.navbar'),
     navLinks: document.querySelectorAll('.nav-links a'),
-    menuToggle: document.querySelector('.menu-toggle'),
-    navLinksList: document.querySelector('.nav-links'),
     // Audio Player
     btnPlayPause: document.querySelector('.btn-play-pause'),
     btnPrev: document.querySelector('.btn-prev'),
@@ -187,7 +283,6 @@ document.addEventListener('DOMContentLoaded', () => {
     visualizerBars: document.querySelectorAll('.vis-bar'),
     trackList: document.querySelector('.track-list'),
     lyricsContent: document.querySelector('.lyrics-content'),
-    releasePlayBtn: document.querySelector('.release-play-btn'),
     // Store
     storeGrid: document.querySelector('.store-grid'),
     cartBtn: document.querySelector('.cart-icon-btn'),
@@ -197,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cartItems: document.querySelector('.cart-items-wrapper'),
     cartBadge: document.querySelector('.cart-badge'),
     cartSubtotal: document.querySelector('.cart-subtotal-price'),
-    checkoutBtn: document.querySelector('.btn-checkout'),
+    checkoutBtn: document.getElementById('btn-checkout-cart'),
     // Modals
     modalOverlay: document.getElementById('modal-overlay'),
     modalContainer: document.querySelector('.modal-container'),
@@ -207,56 +302,144 @@ document.addEventListener('DOMContentLoaded', () => {
     epkPanes: document.querySelectorAll('.epk-tab-pane'),
     // Contact
     contactForm: document.getElementById('main-contact-form'),
-    newsletterForm: document.getElementById('newsletter-form')
+    newsletterForm: document.getElementById('newsletter-form'),
+    // Scroll components
+    track: document.querySelector('.horizontal-track'),
+    scrollContainer: document.querySelector('.scroll-container'),
+    langSwitchBtn: document.getElementById('lang-toggle-btn'),
+    stickerTrigger: document.getElementById('playground-sticker-panel')
   };
 
-  // --- INITIALIZE NAVIGATION & SCROLL ---
-  // Sticky glass navbar background on scroll
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      el.navbar.style.background = 'rgba(13, 13, 15, 0.9)';
-      el.navbar.style.backdropFilter = 'blur(20px)';
-      el.navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
-      el.navbar.style.borderColor = 'rgba(255,255,255,0.08)';
-    } else {
-      el.navbar.style.background = 'rgba(13, 13, 15, 0.8)';
-      el.navbar.style.backdropFilter = 'blur(16px)';
-      el.navbar.style.boxShadow = '0 8px 32px 0 rgba(0, 0, 0, 0.4)';
-      el.navbar.style.borderColor = 'rgba(255, 255, 255, 0.05)';
-    }
+  // --- HORIZONTAL SCROLL & PHYSICS ENGINE ---
+  let currentScrollY = 0;
+  let targetScrollY = 0;
+  const ease = 0.085; // smooth lerping factor
 
-    // Scroll spy for navbar links
-    let fromTop = window.scrollY + 200;
-    el.navLinks.forEach(link => {
-      let section = document.querySelector(link.hash);
-      if (
-        section.offsetTop <= fromTop &&
-        section.offsetTop + section.offsetHeight > fromTop
-      ) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
+  function resizeScrollContainer() {
+    if (window.innerWidth > 991 && el.track && el.scrollContainer) {
+      const trackWidth = el.track.scrollWidth;
+      // scrollContainer height tracks vertical scroll depth mapping to width
+      el.scrollContainer.style.height = `${trackWidth - window.innerWidth + window.innerHeight}px`;
+    } else if (el.scrollContainer) {
+      el.scrollContainer.style.height = 'auto';
+    }
+  }
+
+  // Linear interpolation animation loop
+  function animateHorizontalScroll() {
+    if (window.innerWidth > 991 && el.track) {
+      targetScrollY = window.scrollY;
+      currentScrollY += (targetScrollY - currentScrollY) * ease;
+      
+      // Keep within bounds
+      const maxScroll = el.scrollContainer.scrollHeight - window.innerHeight;
+      if (currentScrollY < 0) currentScrollY = 0;
+      if (currentScrollY > maxScroll) currentScrollY = maxScroll;
+
+      el.track.style.transform = `translate3d(-${currentScrollY}px, 0, 0)`;
+
+      // Scroll Spy for floating pill active indicators
+      let currentSection = '';
+      const sections = document.querySelectorAll('section');
+      sections.forEach(sec => {
+        const offset = sec.offsetLeft;
+        const width = sec.clientWidth;
+        if (currentScrollY >= offset - 100 && currentScrollY < offset + width - 100) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      if (currentSection) {
+        el.navLinks.forEach(link => {
+          if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+    } else if (el.track) {
+      // Reset transform on mobile vertical fallbacks
+      el.track.style.transform = 'none';
+    }
+    requestAnimationFrame(animateHorizontalScroll);
+  }
+
+  window.addEventListener('resize', resizeScrollContainer);
+  window.addEventListener('load', () => {
+    resizeScrollContainer();
+    // Re-check layout sizing once images render fully
+    setTimeout(resizeScrollContainer, 800);
+  });
+
+  // Start scroll rendering animation
+  requestAnimationFrame(animateHorizontalScroll);
+
+  // Navigate to horizontal offsets cleanly on navbar click
+  el.navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetHash = link.getAttribute('href');
+      // If links to an ID on page
+      if (targetHash.startsWith('#')) {
+        e.preventDefault();
+        const targetSec = document.querySelector(targetHash);
+        if (targetSec) {
+          const targetOffset = targetSec.offsetLeft;
+          if (window.innerWidth > 991) {
+            window.scrollTo({
+              top: targetOffset,
+              behavior: 'smooth'
+            });
+          } else {
+            // standard scroll for mobile
+            targetSec.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
       }
     });
   });
 
-  // Mobile Menu Toggle
-  el.menuToggle.addEventListener('click', () => {
-    el.navLinksList.classList.toggle('mobile-open');
-    const isOpen = el.navLinksList.classList.contains('mobile-open');
-    el.menuToggle.innerHTML = isOpen ? '<i class=\"bi bi-x-lg\"></i>' : '<i class=\"bi bi-list\"></i>';
-  });
+  // --- LANGUAGE SWITCHER BINDING ---
+  if (el.langSwitchBtn) {
+    el.langSwitchBtn.addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'hi' : 'en';
+      localStorage.setItem('lang', state.lang);
+      
+      document.body.className = `lang-${state.lang}`;
 
-  // Close mobile menu when clicking link
-  el.navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      el.navLinksList.classList.remove('mobile-open');
-      el.menuToggle.innerHTML = '<i class=\"bi bi-list\"></i>';
+      // Refresh dynamic listings
+      initStore();
+      initTrackList();
+      loadTrack(state.audio.currentTrackIndex);
+      updateCartDOM();
+
+      // Small delay to allow translations to draw layout changes, then resize scroll container width
+      setTimeout(resizeScrollContainer, 150);
     });
-  });
+  }
+
+  // --- PLAYGROUND STICKER SPANNER ---
+  if (el.stickerTrigger) {
+    const stickers = ['🎸', '🎵', '⭐', '✨', '🎤', '🎶', '❤️', '🎹', '🥁'];
+    el.stickerTrigger.addEventListener('click', (e) => {
+      // Find relative click location inside playground box
+      const rect = el.stickerTrigger.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const sticker = document.createElement('div');
+      sticker.className = 'sticker';
+      sticker.style.left = `${x}px`;
+      sticker.style.top = `${y}px`;
+      sticker.textContent = stickers[Math.floor(Math.random() * stickers.length)];
+
+      el.stickerTrigger.appendChild(sticker);
+
+      setTimeout(() => sticker.remove(), 1200);
+    });
+  }
 
   // --- AUDIO SYNTHESIS & CUSTOM PLAYER ---
-  // Set up a Web Audio API context for playing beautiful soft synth notes when active
   function initAudioContext() {
     if (!state.audio.audioCtx) {
       state.audio.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -266,7 +449,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Plays a single soothing acoustic note (FM/Sine arpeggiator sound)
   function playSynthNote(freq, type = 'triangle', duration = 1.5) {
     if (!state.audio.audioCtx) return;
     try {
@@ -277,8 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
       osc.type = type;
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
 
-      // Volume control (taking global volume into account)
-      const maxVol = state.audio.volume * 0.15; // keep it quiet & pleasant
+      const maxVol = state.audio.volume * 0.12; 
       gain.gain.setValueAtTime(0, ctx.currentTime);
       gain.gain.linearRampToValueAtTime(maxVol, ctx.currentTime + 0.05);
       gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
@@ -289,13 +470,11 @@ document.addEventListener('DOMContentLoaded', () => {
       osc.start();
       osc.stop(ctx.currentTime + duration);
     } catch (e) {
-      console.warn("Audio Context Playback Error", e);
+      console.warn("Synth Audio Playback Error", e);
     }
   }
 
-  // Melody sequencer matching the track theme
   function runSynthMelody() {
-    // Beautiful acoustic notes in D Major pentatonic
     const notes = [
       [293.66, 369.99, 440.00, 587.33], // D Major
       [220.00, 277.18, 329.63, 440.00], // A Major
@@ -307,12 +486,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let chordIndex = 0;
 
     state.audio.synthInterval = setInterval(() => {
-      // Choose current chord
       const currentChord = notes[chordIndex];
-      // Play a random note from the chord
       const noteFreq = currentChord[noteIndex % currentChord.length];
-      
-      // alternate between triangle and sine waves for dynamic textures
       const waveType = (noteIndex % 3 === 0) ? 'sine' : 'triangle';
       
       playSynthNote(noteFreq, waveType, 1.8);
@@ -321,59 +496,63 @@ document.addEventListener('DOMContentLoaded', () => {
       if (noteIndex % 8 === 0) {
         chordIndex = (chordIndex + 1) % notes.length;
       }
-    }, 450); // play notes rhythmically
+    }, 450);
   }
 
-  // Visualizer bar animation (mocked dynamically when playing synth)
   function animateVisualizer() {
     if (!state.audio.isPlaying) {
       el.visualizerBars.forEach(bar => {
-        bar.style.height = '5px';
+        bar.style.height = '4px';
       });
       return;
     }
     el.visualizerBars.forEach(bar => {
-      const newHeight = Math.floor(Math.random() * 20) + 5;
+      const newHeight = Math.floor(Math.random() * 16) + 4;
       bar.style.height = `${newHeight}px`;
     });
     requestAnimationFrame(animateVisualizer);
   }
 
-  // Load a track
   function loadTrack(index) {
+    if (!el.playerTitle) return;
     const track = state.audio.tracks[index];
     state.audio.currentTrackIndex = index;
     state.audio.currentTime = 0;
     state.audio.duration = track.durationSec;
 
-    // Update Player DOM
-    el.playerTitle.textContent = track.title;
-    el.playerAlbum.textContent = track.album;
+    // Update Player details based on lang
+    const isHi = state.lang === 'hi';
+    el.playerTitle.textContent = isHi ? track.title_hi : track.title_en;
+    el.playerAlbum.textContent = isHi ? track.album_hi : track.album_en;
     el.timeDuration.textContent = track.duration;
     el.timeCurrent.textContent = "00:00";
     el.progressFill.style.width = "0%";
 
-    // Highlight row in list
     const rows = el.trackList.querySelectorAll('.track-row');
     rows.forEach((row, i) => {
       if (i === index) row.classList.add('active');
       else row.classList.remove('active');
     });
 
-    renderLyrics(track.lyrics);
+    const lyrics = isHi ? track.lyrics_hi : track.lyrics_en;
+    renderLyrics(lyrics);
     scrollLyricsToTime(0);
   }
 
-  // Render Track List DOM
   function initTrackList() {
+    if (!el.trackList) return;
     el.trackList.innerHTML = '';
     state.audio.tracks.forEach((track, index) => {
       const row = document.createElement('div');
-      row.className = `track-row ${index === 0 ? 'active' : ''}`;
+      row.className = `track-row ${index === state.audio.currentTrackIndex ? 'active' : ''}`;
+      
+      const isHi = state.lang === 'hi';
+      const title = isHi ? track.title_hi : track.title_en;
+      
       row.innerHTML = `
         <div class="track-left-info">
           <span class="track-number">${(index + 1).toString().padStart(2, '0')}</span>
-          <span class="track-title">${track.title}</span>
+          <span class="track-title">${title}</span>
         </div>
         <span class="track-duration">${track.duration}</span>
       `;
@@ -386,8 +565,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Render Lyrics List DOM
   function renderLyrics(lyrics) {
+    if (!el.lyricsContent) return;
     el.lyricsContent.innerHTML = '';
     lyrics.forEach((line) => {
       const p = document.createElement('p');
@@ -398,8 +577,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Scroll lyrics to current playing time
   function scrollLyricsToTime(seconds) {
+    if (!el.lyricsContent) return;
     const lines = el.lyricsContent.querySelectorAll('.lyric-line');
     let activeLine = null;
 
@@ -426,21 +605,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Playback control functions
   function playTrack() {
     initAudioContext();
     if (state.audio.isPlaying) return;
     
     state.audio.isPlaying = true;
-    el.btnPlayPause.innerHTML = '<i class=\"bi bi-pause-fill\"></i>';
-    el.playerCover.classList.add('playing');
+    if (el.btnPlayPause) el.btnPlayPause.innerHTML = '<i class="bi bi-pause-fill"></i>';
+    if (el.playerCover) el.playerCover.classList.add('playing');
     
-    // Start synth melody
     runSynthMelody();
-    // Start visualizer animation
     animateVisualizer();
 
-    // Start timer ticker
     state.audio.timeTicker = setInterval(() => {
       state.audio.currentTime++;
       if (state.audio.currentTime > state.audio.duration) {
@@ -448,28 +623,25 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       
-      // Update seekbar
       const pct = (state.audio.currentTime / state.audio.duration) * 100;
-      el.progressFill.style.width = `${pct}%`;
+      if (el.progressFill) el.progressFill.style.width = `${pct}%`;
 
-      // Update time display
       const mins = Math.floor(state.audio.currentTime / 60).toString().padStart(2, '0');
       const secs = (state.audio.currentTime % 60).toString().padStart(2, '0');
-      el.timeCurrent.textContent = `${mins}:${secs}`;
+      if (el.timeCurrent) el.timeCurrent.textContent = `${mins}:${secs}`;
 
-      // Update lyrics
       scrollLyricsToTime(state.audio.currentTime);
     }, 1000);
   }
 
   function pauseTrack() {
     state.audio.isPlaying = false;
-    el.btnPlayPause.innerHTML = '<i class=\"bi bi-play-fill\"></i>';
-    el.playerCover.classList.remove('playing');
+    if (el.btnPlayPause) el.btnPlayPause.innerHTML = '<i class="bi bi-play-fill"></i>';
+    if (el.playerCover) el.playerCover.classList.remove('playing');
 
     clearInterval(state.audio.synthInterval);
     clearInterval(state.audio.timeTicker);
-    animateVisualizer(); // updates to idle
+    animateVisualizer();
   }
 
   function nextTrack() {
@@ -489,77 +661,74 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isPlaying) playTrack();
   }
 
-  // --- AUDIO CONTROLLER LISTENERS ---
-  el.btnPlayPause.addEventListener('click', () => {
-    if (state.audio.isPlaying) pauseTrack();
-    else playTrack();
-  });
+  if (el.btnPlayPause) {
+    el.btnPlayPause.addEventListener('click', () => {
+      if (state.audio.isPlaying) pauseTrack();
+      else playTrack();
+    });
+    if (el.btnNext) el.btnNext.addEventListener('click', nextTrack);
+    if (el.btnPrev) el.btnPrev.addEventListener('click', prevTrack);
+  }
 
-  el.btnNext.addEventListener('click', nextTrack);
-  el.btnPrev.addEventListener('click', prevTrack);
+  if (el.progressWrapper) {
+    el.progressWrapper.addEventListener('click', (e) => {
+      const rect = el.progressWrapper.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const width = rect.width;
+      const clickPct = clickX / width;
+      
+      state.audio.currentTime = Math.floor(clickPct * state.audio.duration);
+      if (el.progressFill) el.progressFill.style.width = `${clickPct * 100}%`;
 
-  // Seekbar click routing
-  el.progressWrapper.addEventListener('click', (e) => {
-    const rect = el.progressWrapper.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const width = rect.width;
-    const clickPct = clickX / width;
-    
-    state.audio.currentTime = Math.floor(clickPct * state.audio.duration);
-    el.progressFill.style.width = `${clickPct * 100}%`;
+      const mins = Math.floor(state.audio.currentTime / 60).toString().padStart(2, '0');
+      const secs = (state.audio.currentTime % 60).toString().padStart(2, '0');
+      if (el.timeCurrent) el.timeCurrent.textContent = `${mins}:${secs}`;
 
-    const mins = Math.floor(state.audio.currentTime / 60).toString().padStart(2, '0');
-    const secs = (state.audio.currentTime % 60).toString().padStart(2, '0');
-    el.timeCurrent.textContent = `${mins}:${secs}`;
+      scrollLyricsToTime(state.audio.currentTime);
+    });
+  }
 
-    scrollLyricsToTime(state.audio.currentTime);
-  });
-
-  // Volume control listener
-  el.volumeSlider.addEventListener('input', (e) => {
-    state.audio.volume = parseFloat(e.target.value);
-  });
-
-  // Release play button in Home hero card integration
-  if (el.releasePlayBtn) {
-    el.releasePlayBtn.addEventListener('click', () => {
-      loadTrack(0);
-      playTrack();
-      // Scroll to player smoothly
-      document.querySelector('#music').scrollIntoView({ behavior: 'smooth' });
+  if (el.volumeSlider) {
+    el.volumeSlider.addEventListener('input', (e) => {
+      state.audio.volume = parseFloat(e.target.value);
     });
   }
 
   // --- STORE & SHOPPING CART SYSTEM ---
-  // Render Merch items
   function initStore() {
+    if (!el.storeGrid) return;
     el.storeGrid.innerHTML = '';
     state.store.products.forEach((prod, index) => {
       const card = document.createElement('div');
-      card.className = `product-card glass-panel glow-hover reveal-element reveal-delay-${(index % 4) + 1}`;
+      card.className = `product-card glass-panel`;
+      
+      const isHi = state.lang === 'hi';
+      const name = isHi ? prod.name_hi : prod.name_en;
+      const category = isHi ? prod.category_hi : prod.category_en;
+      
       card.innerHTML = `
         <div class="product-image-box">
-          <img class="product-img" src="${prod.image}" alt="${prod.name}">
-          ${prod.price > 2000 ? '<span class="product-badge">Top Seller</span>' : ''}
-          <div class="product-quick-view" data-id="${prod.id}">Quick View</div>
+          <img class="product-img" src="${prod.image}" alt="${name}">
+          ${prod.price > 2000 ? `<span class="product-badge">${isHi ? 'बेस्ट सेलर' : 'Top Seller'}</span>` : ''}
+          <div class="product-quick-view" data-id="${prod.id}">${isHi ? 'त्वरित विवरण' : 'Quick View'}</div>
         </div>
         <div class="product-details">
-          <span class="product-category">${prod.category}</span>
-          <h3>${prod.name}</h3>
+          <span class="product-category">${category}</span>
+          <h3>${name}</h3>
           <div class="product-bottom-row">
             <span class="product-price">₹${prod.price}</span>
-            <button class="btn-add-cart" data-id="${prod.id}">Add to Cart</button>
+            <button class="btn-add-cart btn-primary-pill" style="padding:6px 12px; font-size:0.7rem;" data-id="${prod.id}">
+              ${isHi ? 'जोड़ें +' : 'Add +'}
+            </button>
           </div>
         </div>
       `;
 
-      // Quick view listener
       card.querySelector('.product-quick-view').addEventListener('click', (e) => {
         const id = parseInt(e.target.getAttribute('data-id'));
         openQuickViewModal(id);
       });
 
-      // Add to Cart listener
       card.querySelector('.btn-add-cart').addEventListener('click', (e) => {
         const id = parseInt(e.target.getAttribute('data-id'));
         addToCart(id);
@@ -569,7 +738,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Add Product to Cart list
   function addToCart(id, qty = 1) {
     const existing = state.store.cart.find(item => item.product.id === id);
     if (existing) {
@@ -583,12 +751,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateCartDOM() {
+    if (!el.cartItems) return;
     el.cartItems.innerHTML = '';
     let totalItems = 0;
     let subtotal = 0;
 
+    const isHi = state.lang === 'hi';
+
     if (state.store.cart.length === 0) {
-      el.cartItems.innerHTML = '<div class="empty-cart-message">Your shopping bag is empty</div>';
+      el.cartItems.innerHTML = `<div class="empty-cart-message">${isHi ? 'आपका बैग खाली है' : 'Your shopping bag is empty'}</div>`;
     } else {
       state.store.cart.forEach(item => {
         totalItems += item.quantity;
@@ -596,10 +767,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const cartItem = document.createElement('div');
         cartItem.className = 'cart-item';
+        const name = isHi ? item.product.name_hi : item.product.name_en;
+
         cartItem.innerHTML = `
-          <img class="cart-item-img" src="${item.product.image}" alt="${item.product.name}">
+          <img class="cart-item-img" src="${item.product.image}" alt="${name}">
           <div class="cart-item-info">
-            <span class="cart-item-name">${item.product.name}</span>
+            <span class="cart-item-name">${name}</span>
             <span class="cart-item-price">₹${item.product.price}</span>
             <div class="cart-item-actions">
               <button class="qty-btn btn-dec" data-id="${item.product.id}">-</button>
@@ -607,10 +780,9 @@ document.addEventListener('DOMContentLoaded', () => {
               <button class="qty-btn btn-inc" data-id="${item.product.id}">+</button>
             </div>
           </div>
-          <button class="cart-item-remove" data-id="${item.product.id}"><i class=\"bi bi-trash3\"></i></button>
+          <button class="cart-item-remove" data-id="${item.product.id}"><i class="bi bi-trash3"></i></button>
         `;
 
-        // Action attachments
         cartItem.querySelector('.btn-dec').addEventListener('click', () => adjustCartQty(item.product.id, -1));
         cartItem.querySelector('.btn-inc').addEventListener('click', () => adjustCartQty(item.product.id, 1));
         cartItem.querySelector('.cart-item-remove').addEventListener('click', () => removeFromCart(item.product.id));
@@ -619,9 +791,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    el.cartBadge.textContent = totalItems;
-    el.cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
-    el.cartSubtotal.textContent = `₹${subtotal}`;
+    if (el.cartBadge) {
+      el.cartBadge.textContent = totalItems;
+      el.cartBadge.style.display = totalItems > 0 ? 'flex' : 'none';
+    }
+    if (el.cartSubtotal) el.cartSubtotal.textContent = `₹${subtotal}`;
   }
 
   function adjustCartQty(id, change) {
@@ -640,41 +814,52 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCartDOM();
   }
 
-  // Slide drawer animation toggles
   function openCartDrawer() {
-    el.cartDrawer.classList.add('open');
-    el.cartOverlay.classList.add('open');
+    if (el.cartDrawer) {
+      el.cartDrawer.classList.add('open');
+      el.cartOverlay.classList.add('open');
+    }
   }
 
   function closeCartDrawer() {
-    el.cartDrawer.classList.remove('open');
-    el.cartOverlay.classList.remove('open');
+    if (el.cartDrawer) {
+      el.cartDrawer.classList.remove('open');
+      el.cartOverlay.classList.remove('open');
+    }
   }
 
-  el.cartBtn.addEventListener('click', openCartDrawer);
-  el.cartClose.addEventListener('click', closeCartDrawer);
-  el.cartOverlay.addEventListener('click', closeCartDrawer);
+  if (el.cartBtn) {
+    el.cartBtn.addEventListener('click', openCartDrawer);
+    el.cartClose.addEventListener('click', closeCartDrawer);
+    el.cartOverlay.addEventListener('click', closeCartDrawer);
+  }
 
-  // Checkout Simulator
-  el.checkoutBtn.addEventListener('click', () => {
-    if (state.store.cart.length === 0) return;
-    
-    el.checkoutBtn.disabled = true;
-    el.checkoutBtn.innerHTML = '<span class=\"spinner-border spinner-border-sm me-2\"></span>Processing...';
-    
-    // Simulate transaction delay
-    setTimeout(() => {
-      showToastNotification("Order Successful!", "Thank you! Your order has been placed. Order confirmation was sent via email.", "success");
-      state.store.cart = [];
-      updateCartDOM();
-      closeCartDrawer();
-      el.checkoutBtn.disabled = false;
-      el.checkoutBtn.textContent = 'Proceed to Checkout';
-    }, 2000);
-  });
+  if (el.checkoutBtn) {
+    el.checkoutBtn.addEventListener('click', () => {
+      if (state.store.cart.length === 0) return;
+      
+      const isHi = state.lang === 'hi';
+      el.checkoutBtn.disabled = true;
+      el.checkoutBtn.innerHTML = isHi ? 'प्रक्रिया चल रही है...' : 'Processing...';
+      
+      setTimeout(() => {
+        showToastNotification(
+          isHi ? "ऑर्डर सफल!" : "Order Successful!", 
+          isHi ? "धन्यवाद! आपका ऑर्डर स्वीकार कर लिया गया है।" : "Thank you! Your order has been placed.", 
+          "success"
+        );
+        state.store.cart = [];
+        updateCartDOM();
+        closeCartDrawer();
+        el.checkoutBtn.disabled = false;
+        el.checkoutBtn.textContent = isHi ? 'चेकआउट करें' : 'Proceed to Checkout';
+      }, 2000);
+    });
+  }
 
-  // --- MODAL UTILITIES ---
+  // --- MODALS ENGINE ---
   function openModal(headerHtml, bodyHtml) {
+    if (!el.modalOverlay) return;
     const headContainer = el.modalOverlay.querySelector('.modal-header-banner');
     const bodyContainer = el.modalOverlay.querySelector('.modal-body');
     
@@ -685,32 +870,39 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeModal() {
-    el.modalOverlay.classList.remove('open');
+    if (el.modalOverlay) el.modalOverlay.classList.remove('open');
   }
 
-  el.modalClose.addEventListener('click', closeModal);
-  el.modalOverlay.addEventListener('click', (e) => {
-    if (e.target === el.modalOverlay) closeModal();
-  });
+  if (el.modalClose) {
+    el.modalClose.addEventListener('click', closeModal);
+    el.modalOverlay.addEventListener('click', (e) => {
+      if (e.target === el.modalOverlay) closeModal();
+    });
+  }
 
-  // Store Quick View Modal builder
+  // Quick View Merch modal builder
   function openQuickViewModal(id) {
     const prod = state.store.products.find(p => p.id === id);
     if (!prod) return;
 
-    const header = `<h2>Product Spotlight</h2>`;
+    const isHi = state.lang === 'hi';
+    const name = isHi ? prod.name_hi : prod.name_en;
+    const category = isHi ? prod.category_hi : prod.category_en;
+    const desc = isHi ? prod.description_hi : prod.description_en;
+
+    const header = `<h2>${isHi ? 'मर्चेंडाइज विवरण' : 'Product Details'}</h2>`;
     const body = `
       <div class="quickview-layout">
         <div class="quickview-img-box">
-          <img class="quickview-img" src="${prod.image}" alt="${prod.name}">
+          <img class="quickview-img" src="${prod.image}" alt="${name}">
         </div>
         <div class="quickview-details">
-          <h2>${prod.name}</h2>
-          <span class="product-category">${prod.category}</span>
-          <p class="quickview-desc">${prod.description}</p>
+          <h2>${name}</h2>
+          <span class="product-category">${category}</span>
+          <p class="quickview-desc">${desc}</p>
           <div class="quickview-meta">
-            <span>Availability: <strong>In Stock</strong></span>
-            <span>Delivery: <strong>Ships globally in 3-5 days</strong></span>
+            <span>${isHi ? 'उपलब्धता: <strong>स्टॉक में है</strong>' : 'Availability: <strong>In Stock</strong>'}</span>
+            <span>${isHi ? 'वितरण: <strong>३-५ दिनों में शिपिंग</strong>' : 'Delivery: <strong>Ships in 3-5 days</strong>'}</span>
           </div>
           <div class="quickview-actions">
             <div class="qty-input-box">
@@ -718,7 +910,9 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="qty-val">1</span>
               <button class="btn-qv-inc">+</button>
             </div>
-            <button class="btn-primary btn-qv-add" style="padding: 8px 20px; font-size: 0.85rem;">Add to Cart (₹${prod.price})</button>
+            <button class="btn-primary-pill btn-qv-add" style="padding: 8px 20px; font-size: 0.75rem;">
+              ${isHi ? `बैग में जोड़ें (₹${prod.price})` : `Add to Bag (₹${prod.price})`}
+            </button>
           </div>
         </div>
       </div>
@@ -726,7 +920,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     openModal(header, body);
 
-    // Modal quick-view actions binding
     const modal = el.modalOverlay;
     const decBtn = modal.querySelector('.btn-qv-dec');
     const incBtn = modal.querySelector('.btn-qv-inc');
@@ -753,14 +946,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- TOUR TICKET BOOKING DIALOG ---
+  // --- TICKET BOOKING SEAT GRID MODAL ---
   const tourBookingButtons = document.querySelectorAll('.btn-buy-tickets');
   tourBookingButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const showCard = e.target.closest('.tour-card');
-      const showTitle = showCard.querySelector('.tour-details h3').textContent;
-      const showVenue = showCard.querySelector('.tour-venue').textContent;
-      const showDate = showCard.querySelector('.tour-day').textContent + " " + showCard.querySelector('.tour-month-year').textContent;
+      const showRow = e.target.closest('.tour-row');
+      const showTitle = showRow.querySelector('.col-event').textContent;
+      const showVenue = showRow.querySelector('.col-venue').textContent;
+      const showDate = showRow.querySelector('.col-date').textContent;
       
       state.tour.selectedShow = { title: showTitle, venue: showVenue, date: showDate };
       state.tour.selectedSeats = [];
@@ -772,19 +965,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openBookingModal() {
     const show = state.tour.selectedShow;
+    const isHi = state.lang === 'hi';
+    
     const header = `
-      <h2>Ticket Reservation</h2>
-      <p style="color: var(--accent-gold); margin-top: 5px;">${show.title}</p>
-      <p style="font-size: 0.85rem; opacity: 0.7;">${show.venue} • ${show.date}</p>
+      <h2>${isHi ? 'टिकट बुकिंग' : 'Ticket Reservation'}</h2>
+      <p style="color: var(--accent-terracotta); margin-top: 5px; font-weight:700;">${show.title}</p>
+      <p style="font-size: 0.8rem; opacity: 0.8; font-weight:600;">${show.venue} • ${show.date}</p>
     `;
 
-    // generate seats grid setup HTML
     let seatingRowsHtml = '';
     const rows = ['A', 'B', 'C', 'D', 'E'];
     rows.forEach(r => {
       let rowHtml = `<div class="seating-row"><span style="width: 15px; font-weight: bold; margin-right: 5px; font-size: 0.8rem; align-self: center;">${r}</span>`;
       for (let s = 1; s <= 8; s++) {
-        // Mock some pre-occupied seats randomly
         const occupied = Math.random() < 0.35;
         rowHtml += `
           <div class="seat ${occupied ? 'occupied' : 'available'}" data-seat="${r}${s}">
@@ -798,60 +991,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const body = `
       <div class="seating-wrapper">
-        <div class="tier-selector">
-          <div class="tier-card selected" data-tier="general">
-            <div class="tier-name">General Admission</div>
-            <div class="tier-price">₹599</div>
-          </div>
-          <div class="tier-card" data-tier="vip">
-            <div class="tier-name">VIP Front Seats</div>
-            <div class="tier-price">₹1,499</div>
-          </div>
-        </div>
-
-        <p style="font-size: 0.9rem; font-weight: 500; margin-bottom: 5px;">Choose your seat(s):</p>
+        <div class="stage-panel-indicator">${isHi ? 'मंच की ओर' : 'STAGE FLOOR'}</div>
         <div class="seating-grid">
-          <div class="stage-label-box">STAGE FLOOR</div>
           ${seatingRowsHtml}
         </div>
 
         <div class="seating-legend">
-          <div class="legend-item"><div class="seat-sample available"></div> Available</div>
-          <div class="legend-item"><div class="seat-sample selected"></div> Your Selection</div>
-          <div class="legend-item"><div class="seat-sample occupied"></div> Occupied</div>
+          <div class="legend-item"><div class="legend-box available"></div> ${isHi ? 'उपलब्ध' : 'Available'}</div>
+          <div class="legend-item"><div class="legend-box selected"></div> ${isHi ? 'चयनित' : 'Your Selection'}</div>
+          <div class="legend-item"><div class="legend-box occupied"></div> ${isHi ? 'आरक्षित' : 'Occupied'}</div>
         </div>
 
-        <div style="border-top: 1px solid var(--glass-border); padding-top: 20px; display: flex; flex-direction: column; gap: 15px;">
-          <div style="display: flex; justify-content: space-between; font-size: 1.05rem;">
-            <span>Selected Seats: <strong id="booked-seats-list">-</strong></span>
-            <span>Total Bill: <strong id="booked-seats-total" style="color: var(--accent-gold);">₹0</strong></span>
+        <div class="booking-form-box">
+          <div class="booking-info-pane">
+            <h3 class="lang-en">Select Seats</h3>
+            <h3 class="lang-hi">सीटें चुनें</h3>
+            <p>${isHi ? 'दाम श्रेणी चुनें और सीटों पर क्लिक करें' : 'Select tier and click on seats above.'}</p>
+            
+            <div class="price-summary">
+              <span>${isHi ? 'कुल मूल्य:' : 'Bill:'} <strong id="booked-seats-total" style="color:var(--accent-terracotta);">₹0</strong></span>
+            </div>
           </div>
-          <button class="btn-primary btn-confirm-booking" style="width: 100%;" disabled>Confirm Reservation</button>
+          
+          <div class="booking-inputs-pane">
+            <div class="form-group">
+              <label>${isHi ? 'सीट श्रेणी' : 'Seat Tier'}</label>
+              <select class="form-input" id="ticket-tier-select" style="background:#ECE9E1;">
+                <option value="general">${isHi ? 'सामान्य - ₹५९९' : 'General GA - ₹599'}</option>
+                <option value="vip">${isHi ? 'वीआईपी फ्रंट - ₹१,४९९' : 'VIP Front - ₹1,499'}</option>
+              </select>
+            </div>
+            
+            <div style="font-size:0.8rem; margin: 5px 0;">
+              ${isHi ? 'चुनी गई सीटें:' : 'Selected:'} <strong id="booked-seats-list">-</strong>
+            </div>
+
+            <button class="btn-primary-pill btn-confirm-booking" style="width: 100%; font-size:0.75rem; margin-top:5px;" disabled>
+              ${isHi ? 'बुकिंग पक्की करें' : 'Confirm Reservation'}
+            </button>
+          </div>
         </div>
       </div>
     `;
 
     openModal(header, body);
 
-    // Bind ticketing events
     const modal = el.modalOverlay;
-    const tierCards = modal.querySelectorAll('.tier-card');
+    const tierSelect = modal.querySelector('#ticket-tier-select');
     const seats = modal.querySelectorAll('.seat.available');
     const confirmBtn = modal.querySelector('.btn-confirm-booking');
-    const listDisplay = modal.getElementById('booked-seats-list');
-    const totalDisplay = modal.getElementById('booked-seats-total');
+    const listDisplay = modal.querySelector('#booked-seats-list');
+    const totalDisplay = modal.querySelector('#booked-seats-total');
 
-    // Tier Switching listener
-    tierCards.forEach(card => {
-      card.addEventListener('click', () => {
-        tierCards.forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        state.tour.ticketTier = card.getAttribute('data-tier');
-        updateTicketCalculation(listDisplay, totalDisplay, confirmBtn);
-      });
+    tierSelect.addEventListener('change', (e) => {
+      state.tour.ticketTier = e.target.value;
+      updateTicketCalculation(listDisplay, totalDisplay, confirmBtn);
     });
 
-    // Seat selection toggle
     seats.forEach(seat => {
       seat.addEventListener('click', () => {
         const seatId = seat.getAttribute('data-seat');
@@ -869,41 +1065,42 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Booking transaction confirmation submit
     confirmBtn.addEventListener('click', () => {
       confirmBtn.disabled = true;
-      confirmBtn.innerHTML = '<span class=\"spinner-border spinner-border-sm me-2\"></span>Securing your seats...';
+      confirmBtn.innerHTML = isHi ? 'सीटें सुरक्षित की जा रही हैं...' : 'Securing your seats...';
       
       setTimeout(() => {
         const barcodeVal = Math.floor(100000000000 + Math.random() * 900000000000);
         const receiptHtml = `
-          <div style="text-align: center; display: flex; flex-direction: column; gap: 20px;">
-            <div style="font-size: 3rem; color: #4cd964;"><i class=\"bi bi-check-circle-fill\"></i></div>
-            <h2>Tickets Confirmed!</h2>
-            <p style="color: var(--text-secondary);">Your reservation for <strong>${show.title}</strong> is complete.</p>
+          <div style="text-align: center; display: flex; flex-direction: column; gap: 15px;">
+            <div style="font-size: 3rem; color: green;"><i class="bi bi-check-circle-fill"></i></div>
+            <h2>${isHi ? 'टिकट बुक हो गया!' : 'Reservation Confirmed!'}</h2>
+            <p>${isHi ? `आराध्य लाइव कंसर्ट <strong>${show.title}</strong> के लिए आपकी सीटें सुरक्षित कर ली गई हैं।` : `Your seats for <strong>${show.title}</strong> are successfully secured.`}</p>
             
-            <div class="glass-panel" style="padding: 20px; display: inline-block; margin: 0 auto; text-align: left; max-width: 350px;">
-              <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Ticket Holder</p>
-              <h4 style="margin-bottom: 15px;">Akshay Mishra Fan</h4>
+            <div class="glass-panel" style="padding: 20px; display: inline-block; margin: 10px auto; text-align: left; max-width: 320px; border:1.5px solid var(--text-strong); background-color:var(--bg-secondary);">
+              <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight:700;">${isHi ? 'टिकट धारक' : 'Ticket Holder'}</p>
+              <h4 style="margin-bottom: 10px;">Akshay Mishra Fan</h4>
               
-              <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Seats</p>
-              <h4 style="margin-bottom: 15px;">${state.tour.selectedSeats.join(', ')}</h4>
+              <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight:700;">${isHi ? 'सीटें' : 'Seats'}</p>
+              <h4 style="margin-bottom: 10px;">${state.tour.selectedSeats.join(', ')}</h4>
               
-              <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Venue & Time</p>
-              <p style="font-size: 0.95rem; margin-bottom: 15px;">${show.venue}<br>${show.date}</p>
+              <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight:700;">${isHi ? 'स्थान और दिनांक' : 'Venue & Time'}</p>
+              <p style="font-size: 0.85rem; margin-bottom: 10px; font-weight:600;">${show.venue}<br>${show.date}</p>
               
-              <div style="border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px; text-align: center;">
-                <div style="background: white; padding: 10px; display: inline-block; border-radius: 4px;">
-                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${barcodeVal}" alt="QR Ticket Code" style="display:block;">
+              <div style="border-top: 1px dashed var(--text-strong); padding-top: 15px; text-align: center; margin-top:10px;">
+                <div style="background: white; padding: 10px; display: inline-block; border-radius: 4px; border:1px solid #111;">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${barcodeVal}" alt="QR Ticket Code" style="display:block;">
                 </div>
-                <p style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">ID: TXN-${barcodeVal}</p>
+                <p style="font-family: monospace; font-size: 0.72rem; color: var(--text-muted); margin-top: 8px;">TXN-${barcodeVal}</p>
               </div>
             </div>
-            <button class="btn-primary" onclick="document.getElementById('modal-overlay').classList.remove('open')">Close & Download</button>
+            <button class="btn-primary-pill" style="align-self:center;" onclick="document.getElementById('modal-overlay').classList.remove('open')">
+              ${isHi ? 'बंद करें' : 'Close Receipt'}
+            </button>
           </div>
         `;
-        openModal(`<h2>Booking Receipt</h2>`, receiptHtml);
-      }, 2000);
+        openModal(`<h2>${isHi ? 'बुकिंग रसीद' : 'Booking Receipt'}</h2>`, receiptHtml);
+      }, 1800);
     });
   }
 
@@ -933,47 +1130,59 @@ document.addEventListener('DOMContentLoaded', () => {
       el.epkPanes.forEach(p => p.classList.remove('active'));
       
       tab.classList.add('active');
-      document.getElementById(`epk-${targetPane}`).classList.add('active');
+      const paneEl = document.getElementById(`epk-${targetPane}`);
+      if (paneEl) paneEl.classList.add('active');
     });
   });
 
   // --- INQUIRY AND NEWSLETTER FORMS ---
-  el.contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = el.contactForm.querySelector('button[type="submit"]');
-    const oldText = btn.textContent;
-    
-    btn.disabled = true;
-    btn.innerHTML = '<span class=\"spinner-border spinner-border-sm me-2\"></span>Sending Message...';
+  if (el.contactForm) {
+    el.contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = el.contactForm.querySelector('button[type="submit"]');
+      const isHi = state.lang === 'hi';
+      
+      btn.disabled = true;
+      btn.textContent = isHi ? 'भेजा जा रहा है...' : 'Sending...';
 
-    setTimeout(() => {
-      showToastNotification("Inquiry Sent!", "Thank you for reaching out. Akshay's management team will get back to you within 48 hours.", "success");
-      el.contactForm.reset();
-      btn.disabled = false;
-      btn.textContent = oldText;
-    }, 1500);
-  });
+      setTimeout(() => {
+        showToastNotification(
+          isHi ? "पूछताछ दर्ज!" : "Inquiry Sent!", 
+          isHi ? "मैसेज भेजने के लिए धन्यवाद। हमारी टीम जल्द ही आपसे संपर्क करेगी।" : "Thank you for reaching out. Akshay's management team will reply shortly.", 
+          "success"
+        );
+        el.contactForm.reset();
+        btn.disabled = false;
+        btn.textContent = isHi ? 'भेजें' : 'Send';
+      }, 1500);
+    });
+  }
 
-  el.newsletterForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const emailInput = el.newsletterForm.querySelector('input[type="email"]');
-    const btn = el.newsletterForm.querySelector('button');
-    const oldHtml = btn.innerHTML;
+  if (el.newsletterForm) {
+    el.newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = el.newsletterForm.querySelector('input[type="email"]');
+      const btn = el.newsletterForm.querySelector('button');
+      const isHi = state.lang === 'hi';
 
-    btn.disabled = true;
-    btn.innerHTML = '<span class=\"spinner-border spinner-border-sm\"></span>';
+      btn.disabled = true;
+      btn.textContent = '• • •';
 
-    setTimeout(() => {
-      showToastNotification("Subscribed!", "Welcome to the inner circle! Exclusive pre-release tracks and show announcements are heading to your inbox.", "success");
-      emailInput.value = '';
-      btn.disabled = false;
-      btn.innerHTML = oldHtml;
-    }, 1200);
-  });
+      setTimeout(() => {
+        showToastNotification(
+          isHi ? "सब्सक्राइब संपन्न!" : "Subscribed!", 
+          isHi ? "इनर सर्कल में आपका स्वागत है! लाइव संगीत अपडेट आपके इनबॉक्स में भेजे जाएंगे।" : "Welcome to the inner circle! Live music updates will be sent to your inbox.", 
+          "success"
+        );
+        emailInput.value = '';
+        btn.disabled = false;
+        btn.textContent = isHi ? 'सदस्य बनें' : 'Subscribe';
+      }, 1200);
+    });
+  }
 
   // --- TOAST NOTIFICATIONS UTILITY ---
   function showToastNotification(title, message, type = 'success') {
-    // Check if container exists, else create it
     let toastContainer = document.getElementById('toast-container');
     if (!toastContainer) {
       toastContainer = document.createElement('div');
@@ -989,109 +1198,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const toast = document.createElement('div');
-    toast.className = 'glass-panel';
-    toast.style.padding = '18px 25px';
-    toast.style.borderRadius = '12px';
-    toast.style.minWidth = '300px';
-    toast.style.maxWidth = '420px';
-    toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
-    toast.style.display = 'flex';
-    toast.style.gap = '15px';
-    toast.style.alignItems = 'flex-start';
-    toast.style.borderLeft = `4px solid ${type === 'success' ? '#4cd964' : '#ff3b30'}`;
-    toast.style.animation = 'fadeInUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    toast.className = 'toast-notice show';
+    toast.style.borderLeft = `4px solid ${type === 'success' ? 'green' : 'red'}`;
 
     const icon = type === 'success' ? 'check-circle-fill' : 'exclamation-circle-fill';
-    const iconColor = type === 'success' ? '#4cd964' : '#ff3b30';
+    const iconColor = type === 'success' ? 'green' : 'red';
 
     toast.innerHTML = `
-      <div style="font-size: 1.3rem; color: ${iconColor};"><i class=\"bi bi-${icon}\"></i></div>
-      <div style="display:flex; flex-direction:column; gap: 2px;">
-        <h4 style="font-family: var(--font-body); font-weight:600; font-size:1rem; color:#ffffff;">${title}</h4>
-        <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.4;">${message}</p>
+      <div class="toast-icon" style="color: ${iconColor};"><i class="bi bi-${icon}"></i></div>
+      <div class="toast-content">
+        <h4>${title}</h4>
+        <p>${message}</p>
       </div>
     `;
 
     toastContainer.appendChild(toast);
 
-    // Fade out and remove
     setTimeout(() => {
-      toast.style.transition = 'all 0.5s ease';
-      toast.style.opacity = '0';
-      toast.style.transform = 'translateY(15px)';
-      setTimeout(() => toast.remove(), 500);
-    }, 4500);
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 400);
+    }, 4000);
   }
 
-  // --- SCROLL REVEAL TRIGGERS ---
-  function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.reveal-element');
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px'
-    });
-    
-    revealElements.forEach(el => observer.observe(el));
-  }
-
-  // --- GENRES STICKY SCROLL LINKER ---
-  function initGenresScroll() {
-    const blocks = document.querySelectorAll('.genre-text-block');
-    const photos = document.querySelectorAll('.genres-photo');
-    
-    if (blocks.length === 0 || photos.length === 0) return;
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '-30% 0px -40% 0px',
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const genre = entry.target.getAttribute('data-genre');
-          const activeIndex = Array.from(blocks).indexOf(entry.target);
-          
-          // Toggle active text blocks
-          blocks.forEach(b => {
-            if (b === entry.target) {
-              b.classList.add('active');
-            } else {
-              b.classList.remove('active');
-            }
-          });
-
-          // Animate sticky stack photos
-          photos.forEach((photo, i) => {
-            photo.classList.remove('active', 'previous', 'next');
-            if (i === activeIndex) {
-              photo.classList.add('active');
-            } else if (i < activeIndex) {
-              photo.classList.add('previous');
-            } else {
-              photo.classList.add('next');
-            }
-          });
-        }
-      });
-    }, observerOptions);
-
-    blocks.forEach(block => observer.observe(block));
-  }
-
-  // --- INITIALIZE APPLICATION DOM STUFF ---
+  // --- INITIALIZE APPLICATION ---
   initTrackList();
   loadTrack(0);
   initStore();
   updateCartDOM();
-  initScrollReveal();
-  initGenresScroll();
 });
